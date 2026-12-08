@@ -51,5 +51,16 @@ if [ -f "$PRISTINE_FILES_HTACCESS" ]; then
     fi
 fi
 
+# Add migrations that shipped with a newer image. config/ is a named volume, so
+# they would otherwise never appear. Only missing files are copied and nothing is
+# run: the operator applies them (see INSTALL.md).
+for migration in /usr/local/share/orangescrum/Migrations/*.php; do
+    target="/var/www/html/config/Migrations/$(basename "$migration")"
+    if [ -f "$migration" ] && [ ! -f "$target" ]; then
+        cp "$migration" "$target"
+        echo "entrypoint: added migration $(basename "$migration")"
+    fi
+done
+
 cron
 exec apache2ctl -D FOREGROUND

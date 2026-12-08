@@ -158,6 +158,13 @@ docker compose pull && docker compose up -d    # update to a newer image
 
 Your data lives in Docker volumes and survives stop / start / update.
 
+After updating (or rebuilding with `docker compose up -d --build`), apply any new
+database changes:
+
+```bash
+docker compose exec -u www-data orangescrum-app php bin/cake.php migrations migrate --no-lock
+```
+
 ### Backup and restore (Docker)
 
 ```bash

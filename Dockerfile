@@ -93,5 +93,9 @@ EXPOSE 80
 # outside the mount; the entrypoint reasserts it on every start.
 RUN mkdir -p /usr/local/share/orangescrum &&     cp /var/www/html/webroot/files/.htaccess /usr/local/share/orangescrum/files.htaccess
 
+# config/ is a named volume too, so new migrations in the image never reach an
+# existing install. The entrypoint copies any that are missing.
+RUN cp -r /var/www/html/config/Migrations /usr/local/share/orangescrum/Migrations
+
 COPY --chmod=0755 ./scripts/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 CMD ["/usr/local/bin/docker-entrypoint.sh"]

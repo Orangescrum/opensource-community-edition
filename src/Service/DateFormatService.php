@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service;
 
 use Cake\Cache\Cache;
+use Cake\Log\Log;
 use Cake\ORM\TableRegistry;
 
 /**
@@ -26,6 +27,10 @@ class DateFormatService
     /**
      * Allowed formats keyed by their stored name.
      *
+     * DD/MM/YYYY is deliberately absent: much of the app still submits dates as
+     * MM/DD/YYYY, and normalizeInputs() would read those as day/month, saving
+     * 5 December as 12 May.
+     *
      * php: pattern for date(). Uses only the tokens d, m, M, Y plus literal
      * separators, so the client-side formatter can mirror it exactly.
      * datepicker: bootstrap-datepicker format for the same layout.
@@ -36,7 +41,6 @@ class DateFormatService
         'DD-MM-YYYY' => ['label' => 'DD-MM-YYYY', 'php' => 'd-m-Y', 'datepicker' => 'dd-mm-yyyy'],
         'MM-DD-YYYY' => ['label' => 'MM-DD-YYYY', 'php' => 'm-d-Y', 'datepicker' => 'mm-dd-yyyy'],
         'YYYY-MM-DD' => ['label' => 'YYYY-MM-DD', 'php' => 'Y-m-d', 'datepicker' => 'yyyy-mm-dd'],
-        'DD/MM/YYYY' => ['label' => 'DD/MM/YYYY', 'php' => 'd/m/Y', 'datepicker' => 'dd/mm/yyyy'],
         'MM/DD/YYYY' => ['label' => 'MM/DD/YYYY', 'php' => 'm/d/Y', 'datepicker' => 'mm/dd/yyyy'],
         'YYYY/MM/DD' => ['label' => 'YYYY/MM/DD', 'php' => 'Y/m/d', 'datepicker' => 'yyyy/mm/dd'],
         'DD-MMM-YYYY' => ['label' => 'DD-MMM-YYYY', 'php' => 'd-M-Y', 'datepicker' => 'dd-M-yyyy'],
@@ -69,6 +73,38 @@ class DateFormatService
     }
 
     /**
+     * False until the migration that adds companies.date_format has run. Code can
+     * be upgraded before the database is, and that must not take the app down.
+     */
+    public static function isAvailable(int $companyId): bool
+    {
+        return self::readStored($companyId) !== false;
+    }
+
+    /**
+     * Stored value, null when there is none, or false when it cannot be read.
+     *
+     * @return string|false|null
+     */
+    private static function readStored(int $companyId)
+    {
+        try {
+            $row = TableRegistry::getTableLocator()->get('Companies')
+                ->find()
+                ->select(['date_format'])
+                ->where(['id' => $companyId])
+                ->disableHydration()
+                ->first();
+        } catch (\Exception $e) {
+            Log::warning('Company date format read failed: ' . $e->getMessage());
+
+            return false;
+        }
+
+        return $row['date_format'] ?? null;
+    }
+
+    /**
      * Stored format name for a company, falling back to the default.
      * Cached per company; the cache is cleared whenever the setting changes.
      */
@@ -85,14 +121,13 @@ class DateFormatService
             return $cached;
         }
 
-        $stored = TableRegistry::getTableLocator()->get('Companies')
-            ->find()
-            ->select(['date_format'])
-            ->where(['id' => $companyId])
-            ->disableHydration()
-            ->first();
+        $stored = self::readStored($companyId);
+        if ($stored === false) {
+            // Not cached, so the setting takes effect as soon as the migration runs.
+            return self::DEFAULT_FORMAT;
+        }
 
-        $format = self::isValid($stored['date_format'] ?? null) ? $stored['date_format'] : self::DEFAULT_FORMAT;
+        $format = self::isValid($stored) ? $stored : self::DEFAULT_FORMAT;
         Cache::write($key, $format);
 
         return $format;

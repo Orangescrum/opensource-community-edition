@@ -103,6 +103,7 @@
                     <?= $this->Form->control('currency_id', [ 'name' => 'currency_id', 'options' => $this->Format->currency_opts(1), 'empty' => false, 'class' => 'form-control', 'id' => 'currency_id', 'placeholder' => __("Currency"), 'default' => $getCompany['currency_id'] ]); ?>
                     </div>
                 </div>
+                <?php if ($dateFormatAvailable) : ?>
                 <div class="mtop20" style="margin-bottom:20px;">
                     <div class="select_wrapper company-date-format">
                         <?php /* Presentation only: stored dates and parsed input are unaffected. */ ?>
@@ -120,6 +121,7 @@
                         ]); ?>
                     </div>
                 </div>
+                <?php endif; ?>
                 <div class="mtop20 hide">
                     <div class="form-group form-group-lg label-floating company-logo">
                         <label class="control-label" for="contact_phone"><?php echo __('Logo'); ?></label>

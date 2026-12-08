@@ -3178,7 +3178,7 @@ function custom_date_field() {
         }
     });
     $('.custom_field_datpicker').datepicker({
-        format: "M d, yyyy",
+        format: CompanyDate.datepickerFormat(),
         todayHighlight: true,
         changeMonth: false,
         changeYear: false,
@@ -11193,7 +11193,7 @@ function showProjectName(name, id, mid, tskgrp, assignto, d_date) {
                     case_quick();
                     if (d_date != '' && typeof d_date != 'undefined') {
                         $('#due_date').val(d_date);
-                        $('#CS_due_date').val(moment(d_date).format('MM/DD/YYYY'));
+                        $('#CS_due_date').val(CompanyDate.parse(d_date).format('MM/DD/YYYY'));
                     }
                 }
             }
@@ -11214,7 +11214,7 @@ function showProjectName(name, id, mid, tskgrp, assignto, d_date) {
                 case_quick();
                 if (d_date != '' && typeof d_date != 'undefined') {
                     $('#due_date').val(d_date);
-                    $('#CS_due_date').val(moment(d_date).format('MM/DD/YYYY'));
+                    $('#CS_due_date').val(CompanyDate.parse(d_date).format('MM/DD/YYYY'));
                 }
                 $('#prjchange_loader').hide();
                 $('#caseLoader').hide();
@@ -11271,7 +11271,7 @@ function showProjectNameNew(name, id, mid, tskgrp, assignto, d_date) {
                     case_quick();
                     if (d_date != '' && typeof d_date != 'undefined') {
                         $('#due_date').val(d_date);
-                        $('#CS_due_date').val(moment(d_date).format('MM/DD/YYYY'));
+                        $('#CS_due_date').val(CompanyDate.parse(d_date).format('MM/DD/YYYY'));
                     }
                 }
             }
@@ -11292,7 +11292,7 @@ function showProjectNameNew(name, id, mid, tskgrp, assignto, d_date) {
                 case_quick();
                 if (d_date != '' && typeof d_date != 'undefined') {
                     $('#due_date').val(d_date);
-                    $('#CS_due_date').val(moment(d_date).format('MM/DD/YYYY'));
+                    $('#CS_due_date').val(CompanyDate.parse(d_date).format('MM/DD/YYYY'));
                 }
                 $('#caseLoader').hide();
             }
@@ -11785,21 +11785,21 @@ function showRecurringTask(attrVal) {
         $('#CSrepeat_type').val('Weekly');
         $('#occurrence').val('1');
         $("#recurrence_start_date_formatted").datepicker({
-            format: 'M d, yyyy',
+            format: CompanyDate.datepickerFormat(),
             todayHighlight: true,
             changeMonth: false,
             changeYear: false,
             startDate: '0d',
             hideIfNoPrevNext: true,
-            setDate: moment(case_end_date).format(CompanyDate.momentFormat()),
+            setDate: CompanyDate.parse(case_end_date).format(CompanyDate.momentFormat()),
             autoclose: true
         }).on("changeDate", function () {
             var dateText = $("#recurrence_start_date_formatted").datepicker('getFormattedDate');
-            $('#recurrence_start_date').val(moment(dateText).format('YYYY-MM-DD'));
+            $('#recurrence_start_date').val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
         });
         var repeatEnd = '+' + eval(365 * 7) + 'd';
         $("#recurrence_end_date_formatted").datepicker({
-            format: 'M d, yyyy',
+            format: CompanyDate.datepickerFormat(),
             todayHighlight: true,
             changeMonth: false,
             changeYear: false,
@@ -11809,7 +11809,7 @@ function showRecurringTask(attrVal) {
             autoclose: true
         }).on("changeDate", function () {
             var dateText = $("#recurrence_end_date_formatted").datepicker('getFormattedDate');
-            $('#recurrence_end_date').val(moment(dateText).format('YYYY-MM-DD'));
+            $('#recurrence_end_date').val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
         });
         if ($("#CSeasycaseid").val() != '') {
             $.post(HTTP_ROOT + "easycases/ajax_task_recurring", {
@@ -12021,7 +12021,7 @@ function addTaskEvents(objid) {
         }
     });
     $("#start_date,#due_date").datepicker({
-        format: 'M d, yyyy',
+        format: CompanyDate.datepickerFormat(),
         todayHighlight: true,
         changeMonth: false,
         changeYear: false,
@@ -12032,16 +12032,16 @@ function addTaskEvents(objid) {
         if ($(ev.target).attr('id') == 'start_date') {
             var dateText = $("#start_date").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_start_date").val(moment(dateText).format('YYYY-MM-DD'));
-                $("#start_datePicker").val(moment(dateText).format(CompanyDate.momentFormat()));
+                $("#CS_start_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
+                $("#start_datePicker").val(CompanyDate.parse(dateText).format(CompanyDate.momentFormat()));
                 $("#end_datePicker").datepicker("setStartDate", dateText);
                 $("#due_date").datepicker("setStartDate", dateText);
             }
         } else {
             var dateText = $("#due_date").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_due_date").val(moment(dateText).format('YYYY-MM-DD'));
-                $("#end_datePicker").val(moment(dateText).format(CompanyDate.momentFormat()));
+                $("#CS_due_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
+                $("#end_datePicker").val(CompanyDate.parse(dateText).format(CompanyDate.momentFormat()));
                 $("#start_datePicker").datepicker("setEndDate", dateText);
                 $("#start_date").datepicker("setEndDate", dateText);
             }
@@ -12062,7 +12062,7 @@ function addTaskEvents(objid) {
         }
     });
     $("#start_date_epic,#due_date_epic").datepicker({
-        format: 'M d, yyyy',
+        format: CompanyDate.datepickerFormat(),
         todayHighlight: true,
         changeMonth: false,
         changeYear: false,
@@ -12073,16 +12073,16 @@ function addTaskEvents(objid) {
         if ($(ev.target).attr('id') == 'start_date_epic') {
             var dateText = $("#start_date_epic").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_start_date").val(moment(dateText).format('YYYY-MM-DD'));
-                $("#start_datePicker").val(moment(dateText).format(CompanyDate.momentFormat()));
+                $("#CS_start_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
+                $("#start_datePicker").val(CompanyDate.parse(dateText).format(CompanyDate.momentFormat()));
                 $("#end_datePicker").datepicker("setStartDate", dateText);
                 $("#due_date_epic").datepicker("setStartDate", dateText);
             }
         } else {
             var dateText = $("#due_date_epic").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_due_date").val(moment(dateText).format('YYYY-MM-DD'));
-                $("#end_datePicker").val(moment(dateText).format(CompanyDate.momentFormat()));
+                $("#CS_due_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
+                $("#end_datePicker").val(CompanyDate.parse(dateText).format(CompanyDate.momentFormat()));
                 $("#start_datePicker").datepicker("setEndDate", dateText);
                 $("#start_date_epic").datepicker("setEndDate", dateText);
             }
@@ -12103,7 +12103,7 @@ function addTaskEvents(objid) {
         }
     });
     $("#start_date_feature,#due_date_feature").datepicker({
-        format: 'M d, yyyy',
+        format: CompanyDate.datepickerFormat(),
         todayHighlight: true,
         changeMonth: false,
         changeYear: false,
@@ -12114,16 +12114,16 @@ function addTaskEvents(objid) {
         if ($(ev.target).attr('id') == 'start_date_feature') {
             var dateText = $("#start_date_feature").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_start_date").val(moment(dateText).format('YYYY-MM-DD'));
-                $("#start_datePicker").val(moment(dateText).format(CompanyDate.momentFormat()));
+                $("#CS_start_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
+                $("#start_datePicker").val(CompanyDate.parse(dateText).format(CompanyDate.momentFormat()));
                 $("#end_datePicker").datepicker("setStartDate", dateText);
                 $("#due_date_feature").datepicker("setStartDate", dateText);
             }
         } else {
             var dateText = $("#due_date_feature").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_due_date").val(moment(dateText).format('YYYY-MM-DD'));
-                $("#end_datePicker").val(moment(dateText).format(CompanyDate.momentFormat()));
+                $("#CS_due_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
+                $("#end_datePicker").val(CompanyDate.parse(dateText).format(CompanyDate.momentFormat()));
                 $("#start_datePicker").datepicker("setEndDate", dateText);
                 $("#start_date_feature").datepicker("setEndDate", dateText);
             }
@@ -17646,7 +17646,7 @@ function enableTextBox(type) {
         $('#end_datePicker').datepicker('remove');
         var repeatEnd = '+' + eval(365 * 7) + 'd';
         $("#end_datePicker").datepicker({
-            format: 'M d, yyyy',
+            format: CompanyDate.datepickerFormat(),
             todayHighlight: true,
             changeMonth: false,
             changeYear: false,
@@ -17656,7 +17656,7 @@ function enableTextBox(type) {
             autoclose: true
         }).on("changeDate", function () {
             var dateText = $("#end_datePicker").datepicker('getFormattedDate');
-            $('#CSrepeat_due_date').val(moment(dateText).format('YYYY-MM-DD'));
+            $('#CSrepeat_due_date').val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
         });
         $('#occurrence').attr('disabled', 'disabled');
     }
@@ -17859,7 +17859,7 @@ function changeRepeatVal(obj) {
     $('#CSrepeat_type').val(repeatText);
     $('#end_datePicker').datepicker('remove');
     $("#end_datePicker").datepicker({
-        format: 'M d, yyyy',
+        format: CompanyDate.datepickerFormat(),
         todayHighlight: true,
         changeMonth: false,
         changeYear: false,
@@ -17870,7 +17870,7 @@ function changeRepeatVal(obj) {
         clearBtn: true
     }).on("changeDate", function () {
         var dateText = $("#end_datePicker").datepicker('getFormattedDate');
-        $('#CSrepeat_due_date').val(moment(dateText).format('YYYY-MM-DD'));
+        $('#CSrepeat_due_date').val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
     });
 }
 
@@ -20974,7 +20974,7 @@ function addSubtaskPopup(project_uniq_id, task_id, proj_id, casuid, title, task_
         });
     }
     $("#sub_start_date,#sub_due_date").datepicker({
-        format: 'M d, yyyy',
+        format: CompanyDate.datepickerFormat(),
         todayHighlight: true,
         changeMonth: false,
         changeYear: false,
@@ -20985,13 +20985,13 @@ function addSubtaskPopup(project_uniq_id, task_id, proj_id, casuid, title, task_
         if ($(ev.target).attr('id') == 'sub_start_date') {
             var dateText = $("#sub_start_date").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_sub_start_date").val(moment(dateText).format('YYYY-MM-DD'));
+                $("#CS_sub_start_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
                 $("#sub_due_date").datepicker("setStartDate", dateText);
             }
         } else {
             var dateText = $("#sub_due_date").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_sub_due_date").val(moment(dateText).format('YYYY-MM-DD'));
+                $("#CS_sub_due_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
                 $("#sub_start_date").datepicker("setEndDate", dateText);
             }
         }

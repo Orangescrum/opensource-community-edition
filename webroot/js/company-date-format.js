@@ -77,7 +77,7 @@
          */
         parse: function (value) {
             var v = String(value == null ? '' : value).trim();
-            var formats = [config().name, 'YYYY-MM-DD', 'YYYY-MM-DD HH:mm:ss', 'MMM DD, YYYY', 'MMM D, YYYY', 'DD-MM-YYYY', 'MM-DD-YYYY', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD', 'DD-MMM-YYYY'];
+            var formats = [config().name, 'YYYY-MM-DD', 'YYYY-MM-DD HH:mm:ss', 'MMM DD, YYYY', 'MMM D, YYYY', 'DD-MM-YYYY', 'MM-DD-YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD', 'DD-MMM-YYYY'];
             var m = moment(v, formats, true);
             return m.isValid() ? m : moment(v);
         }

@@ -5004,7 +5004,9 @@ class UsersController extends AppController
         $getCompany = $Company->find()->where(['id' => SES_COMP])->disableHydration()->first();
         $this->set('getCompany', $getCompany);
         // Owners (1) and admins (2) manage company-wide settings, as in saveDefaultView's peers.
-        $canEditDateFormat = in_array((int)SES_TYPE, [1, 2], true);
+        $dateFormatAvailable = \App\Service\DateFormatService::isAvailable((int)SES_COMP);
+        $canEditDateFormat = $dateFormatAvailable && in_array((int)SES_TYPE, [1, 2], true);
+        $this->set('dateFormatAvailable', $dateFormatAvailable);
         $this->set('canEditDateFormat', $canEditDateFormat);
         $this->set('dateFormatOptions', \App\Service\DateFormatService::options());
         $this->set('currentDateFormat', \App\Service\DateFormatService::getCompanyFormat(SES_COMP));
