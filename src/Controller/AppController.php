@@ -176,8 +176,8 @@ class AppController extends Controller
 
     /**
      * Date fields are shown in the company's date format, so a submitted value may
-     * be written that way (e.g. 17-11-2026). Convert those to Y-m-d here, once, so
-     * every action downstream sees the machine-readable form it already expects.
+     * be written that way (e.g. 17/11/2026). Convert the known ones to Y-m-d here,
+     * once, so actions downstream see the machine-readable form it already expects.
      */
     private function normalizeCompanyDateInputs(): void
     {
@@ -185,13 +185,14 @@ class AppController extends Controller
             return;
         }
         $companyId = (int)SES_COMP;
+        $controller = (string)$this->request->getParam('controller');
         $body = $this->request->getParsedBody();
         $query = $this->request->getQueryParams();
 
         $request = $this->request
-            ->withQueryParams(DateFormatService::normalizeInputs($query, $companyId));
+            ->withQueryParams(DateFormatService::normalizeInputs($query, $controller, $companyId));
         if (is_array($body)) {
-            $request = $request->withParsedBody(DateFormatService::normalizeInputs($body, $companyId));
+            $request = $request->withParsedBody(DateFormatService::normalizeInputs($body, $controller, $companyId));
         }
         $this->setRequest($request);
     }

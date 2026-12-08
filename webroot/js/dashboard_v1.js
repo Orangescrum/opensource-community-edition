@@ -15611,8 +15611,8 @@ function openSplitTaskPopup(startdate = null, duedate = null, type = null, casei
         var prj_id = projid;
         var estd_hr = estdhr;
     } else {
-        var start_date = $('#start_date').val();
-        var due_date = $('#due_date').val();
+        var start_date = CompanyDate.toISO($('#start_date').val());
+        var due_date = CompanyDate.toISO($('#due_date').val());
         var case_id = $('#easycase_uid').val();
         var user_id = $('.crtskasgnusr ').val();
         var prj_id = $('.prj-select').val();

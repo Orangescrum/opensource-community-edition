@@ -219,14 +219,14 @@
                         <div class="col-lg-6 col-sm-6 col-xs-6 padlft-non">
                             <div class="form-group mrg0 time-est-hr mark_mandatory">
                                 <label class="control-label" for="edit_ProjStartDate"><?php echo __('Start Date'); ?></label>
-                                <?php echo $this->Form->text('start_date', ['value' => $projArr['Project']['start_date'], 'class' => 'datepicker form-control', 'id' => 'edit_ProjStartDate', 'placeholder' => '', 'readonly' => 'true']); ?>
+                                <?php echo $this->Form->text('start_date', ['value' => \App\Service\DateFormatService::format($projArr['Project']['start_date']), 'class' => 'datepicker form-control', 'id' => 'edit_ProjStartDate', 'placeholder' => '', 'readonly' => 'true']); ?>
                             </div>
                         </div>
                         <div class="from_to"></div>
                         <div class="col-lg-6 col-sm-6 col-xs-6">
                             <div class="form-group mrg0 time-est-hr mark_mandatory">
                                 <label class="control-label blank-label" for="edit_ProjEndDate"><?php echo __('End Date'); ?></label>
-                                <?php echo $this->Form->text('end_date', ['value' => $projArr['Project']['end_date'], 'class' => 'datepicker form-control', 'id' => 'edit_ProjEndDate', 'placeholder' => '', 'readonly' => 'true']); ?>
+                                <?php echo $this->Form->text('end_date', ['value' => \App\Service\DateFormatService::format($projArr['Project']['end_date']), 'class' => 'datepicker form-control', 'id' => 'edit_ProjEndDate', 'placeholder' => '', 'readonly' => 'true']); ?>
                             </div>
                         </div>
                     </div>

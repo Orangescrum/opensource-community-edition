@@ -77,9 +77,28 @@
          */
         parse: function (value) {
             var v = String(value == null ? '' : value).trim();
-            var formats = [config().name, 'YYYY-MM-DD', 'YYYY-MM-DD HH:mm:ss', 'MMM DD, YYYY', 'MMM D, YYYY', 'DD-MM-YYYY', 'MM-DD-YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD', 'DD-MMM-YYYY'];
+            var formats = [config().name, 'YYYY-MM-DD', 'YYYY-MM-DD HH:mm:ss', 'MMM DD, YYYY', 'MMM D, YYYY', 'DD-MM-YYYY', 'MM-DD-YYYY', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD', 'DD-MMM-YYYY'];
             var m = moment(v, formats, true);
             return m.isValid() ? m : moment(v);
+        },
+        /**
+         * Reads a value a script built rather than the user: ISO or MM/DD/YYYY,
+         * never the company format (under DD/MM/YYYY the two look identical).
+         */
+        parseInternal: function (value) {
+            var v = String(value == null ? '' : value).trim();
+            var m = moment(v, ['YYYY-MM-DD', 'YYYY-MM-DD HH:mm:ss', 'MM/DD/YYYY', 'MMM DD, YYYY', 'MMM D, YYYY'], true);
+            return m.isValid() ? m : moment(v);
+        },
+        /** A date field's value as 'YYYY-MM-DD', or '' when it is empty or unreadable. */
+        toISO: function (value) {
+            if (!value) return '';
+            var m = this.parse(value);
+            return m.isValid() ? m.format('YYYY-MM-DD') : '';
+        },
+        /** A date field's value as a local-midnight Date, for comparisons. */
+        toDate: function (value) {
+            return value ? this.parse(value).toDate() : new Date(NaN);
         }
     };
 

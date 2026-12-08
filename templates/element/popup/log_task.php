@@ -266,7 +266,7 @@
                                     </td>
                                     <td style="width:120px;">
                                         <div class="form-group">
-                                            <input type="text" id="workeddt1" name="task_date[]" class="form-control" value="<?php echo date('M d, Y',strtotime('now')); ?>" readonly/>
+                                            <input type="text" id="workeddt1" name="task_date[]" class="form-control" value="<?php echo \App\Service\DateFormatService::format(time()); ?>" readonly/>
                                         </div>
                                     </td>
                                     <td class="start_tm" style="width:98px;">
@@ -662,7 +662,7 @@
             hr = parseInt(0);
             //$('#tshr'+countr).val('00:00');
         }
-        var logdt = $('#workeddt'+countr).val();
+        var logdt = CompanyDate.toISO($('#workeddt'+countr).val()).replace(/-/g, '/');
         var time2 = $('#endtime'+countr).val();
         if(time2.indexOf('pm') > -1){
             time2 = time2.replace('pm','');
@@ -1157,7 +1157,7 @@
                 $(this).val('');
             }
         });
-        var cdate = "<?php echo date('M d, Y',strtotime('now')); ?>";
+        var cdate = "<?php echo \App\Service\DateFormatService::format(time()); ?>";
 
         if($('.log-time').append(nclone)){
             if($('#skip_timeDuration').is(":checked")){

@@ -27,10 +27,6 @@ class DateFormatService
     /**
      * Allowed formats keyed by their stored name.
      *
-     * DD/MM/YYYY is deliberately absent: much of the app still submits dates as
-     * MM/DD/YYYY, and normalizeInputs() would read those as day/month, saving
-     * 5 December as 12 May.
-     *
      * php: pattern for date(). Uses only the tokens d, m, M, Y plus literal
      * separators, so the client-side formatter can mirror it exactly.
      * datepicker: bootstrap-datepicker format for the same layout.
@@ -41,6 +37,7 @@ class DateFormatService
         'DD-MM-YYYY' => ['label' => 'DD-MM-YYYY', 'php' => 'd-m-Y', 'datepicker' => 'dd-mm-yyyy'],
         'MM-DD-YYYY' => ['label' => 'MM-DD-YYYY', 'php' => 'm-d-Y', 'datepicker' => 'mm-dd-yyyy'],
         'YYYY-MM-DD' => ['label' => 'YYYY-MM-DD', 'php' => 'Y-m-d', 'datepicker' => 'yyyy-mm-dd'],
+        'DD/MM/YYYY' => ['label' => 'DD/MM/YYYY', 'php' => 'd/m/Y', 'datepicker' => 'dd/mm/yyyy'],
         'MM/DD/YYYY' => ['label' => 'MM/DD/YYYY', 'php' => 'm/d/Y', 'datepicker' => 'mm/dd/yyyy'],
         'YYYY/MM/DD' => ['label' => 'YYYY/MM/DD', 'php' => 'Y/m/d', 'datepicker' => 'yyyy/mm/dd'],
         'DD-MMM-YYYY' => ['label' => 'DD-MMM-YYYY', 'php' => 'd-M-Y', 'datepicker' => 'dd-M-yyyy'],
@@ -169,11 +166,11 @@ class DateFormatService
     }
 
     /**
-     * Formats a date for display. Accepts a unix timestamp or any string that
-     * strtotime() understands. Returns '' for empty or zero dates so callers can
+     * Formats a date for display. Accepts a date object, a unix timestamp or any string
+     * that strtotime() understands. Returns '' for empty or zero dates so callers can
      * substitute their own placeholder.
      *
-     * @param int|string|null $value
+     * @param \DateTimeInterface|int|string|null $value
      */
     public static function format($value, ?int $companyId = null): string
     {
@@ -237,42 +234,67 @@ class DateFormatService
     }
 
     /**
-     * Converts company-format date fields in a request array to Y-m-d, recursively.
-     * Only keys that look like date fields are considered, and only values that pass
-     * parseStrict(), so other inputs are never changed.
+     * Request fields, per controller, that are submitted as typed or picked in the
+     * company format. Only these are converted. Everything else, including the
+     * MM/DD/YYYY values scripts build themselves (CS_due_date and friends), passes
+     * through untouched: under DD/MM/YYYY the two look identical, so guessing from
+     * the value would save 5 December as 12 May. Add a field here when a new form
+     * sends a company-formatted date.
+     */
+    private const INPUT_FIELDS = [
+        'Projects' => ['start_date', 'end_date'],
+        'Milestones' => ['start_date', 'end_date'],
+        'Easycases' => ['task_date', 'strddt', 'enddt'],
+        'Requests' => ['strddt', 'enddt'],
+        'LogTimes' => ['strddt', 'enddt'],
+    ];
+
+    /**
+     * Converts the company-format date fields of one controller's request to Y-m-d.
+     * Values not written exactly in the company format are left as they are.
      *
      * @param array<mixed> $data
      * @return array<mixed>
      */
-    public static function normalizeInputs(array $data, ?int $companyId = null): array
+    public static function normalizeInputs(array $data, string $controller, ?int $companyId = null): array
+    {
+        $fields = self::INPUT_FIELDS[$controller] ?? [];
+
+        return $fields === [] ? $data : self::normalizeFields($data, $fields, $companyId);
+    }
+
+    /**
+     * @param array<mixed> $data
+     * @param array<string> $fields
+     * @return array<mixed>
+     */
+    private static function normalizeFields(array $data, array $fields, ?int $companyId): array
     {
         foreach ($data as $key => $value) {
-            if (is_array($value)) {
-                $data[$key] = self::normalizeInputs($value, $companyId);
+            if (!in_array($key, $fields, true)) {
+                if (is_array($value)) {
+                    $data[$key] = self::normalizeFields($value, $fields, $companyId);
+                }
                 continue;
             }
-            if (is_string($value) && is_string($key) && self::isDateFieldName($key)) {
-                $parsed = self::parseStrict($value, $companyId);
-                if ($parsed !== null) {
-                    $data[$key] = $parsed;
-                }
-            }
+            // A listed field is one value, or a list of them (task_date[]).
+            $data[$key] = is_array($value)
+                ? array_map(fn($item) => self::parseStrict($item, $companyId) ?? $item, $value)
+                : self::parseStrict($value, $companyId) ?? $value;
         }
 
         return $data;
     }
 
-    /** Field names that carry dates in this app's forms and filters. */
-    private static function isDateFieldName(string $key): bool
-    {
-        return (bool)preg_match('/dat|dt|due|frm|^to$|_to$|^start|^end|strt/i', $key);
-    }
-
-    /** @param int|string|null $value */
+    /** @param \DateTimeInterface|int|string|null $value */
     private static function toTimestamp($value): ?int
     {
         if (is_int($value)) {
             return $value;
+        }
+        // ORM date columns arrive as objects.
+        if ($value instanceof \DateTimeInterface) {
+            $value = $value->format('Y-m-d H:i:s');
         }
         if (!is_string($value)) {
             return null;
