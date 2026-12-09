@@ -50,7 +50,7 @@
             if (!empty($milearr)) {
 
                 if (strtotime($milearr['start_date']) > 0 && $milearr['start_date'] != '1970-01-01') {
-                    $milearr['start_date'] = date('M j, Y', strtotime($milearr['start_date']));
+                    $milearr['start_date'] = \App\Service\DateFormatService::format($milearr['start_date']);
                 } else if ($milearr['start_date'] == '0000-00-00' || $milearr['start_date'] == '1970-01-01') {
                     $milearr['start_date'] = '';
                 } else {
@@ -58,7 +58,7 @@
                 }
 
                 if (strtotime($milearr['end_date']) > 0 && $milearr['end_date'] != '1970-01-01') {
-                    $milearr['end_date'] = date('M j, Y', strtotime($milearr['end_date']));
+                    $milearr['end_date'] = \App\Service\DateFormatService::format($milearr['end_date']);
                 } else if ($milearr['end_date'] == '0000-00-00' || $milearr['end_date'] == '1970-01-01') {
                     $milearr['end_date'] = '';
                 } else {
@@ -104,7 +104,7 @@
 <script>
     $(function() {
         $("#end_date_mil").datepicker({
-            format: 'M d, yyyy',
+            format: CompanyDate.datepickerFormat(),
             todayHighlight: true,
             changeMonth: false,
             changeYear: false,
@@ -116,7 +116,7 @@
             $("#start_date_mil").datepicker("setEndDate", dateText);
         });
         $("#start_date_mil").datepicker({
-            format: 'M d, yyyy',
+            format: CompanyDate.datepickerFormat(),
             todayHighlight: true,
             changeMonth: false,
             changeYear: false,
@@ -187,7 +187,7 @@
                 $('#end_date_mil').focus();
             }
             done = 0;
-        } else if ((start_date.trim() != "" && end_date.trim() != "") && (Date.parse(start_date) > Date.parse(end_date))) {
+        } else if ((start_date.trim() != "" && end_date.trim() != "") && (CompanyDate.toDate(start_date) > CompanyDate.toDate(end_date))) {
             errMsg = "<?php echo __('Start Date cannot exceed End Date'); ?>!";
             $('#end_date_mil').focus();
             done = 0;

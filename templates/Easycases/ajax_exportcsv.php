@@ -186,7 +186,7 @@ echo $this->Form->create(null , array('name' => 'taskcsvForm', 'id' => 'taskcsvF
 <script>
     $(function() {
         $("#cst_to").datepicker({
-            format: 'M d, yyyy',
+            format: CompanyDate.datepickerFormat(),
             changeMonth: false,
             changeYear: false,
             startDate: 0,
@@ -197,7 +197,7 @@ echo $this->Form->create(null , array('name' => 'taskcsvForm', 'id' => 'taskcsvF
             $("#cst_frm").datepicker("setEndDate", dateText);
         });
         $("#cst_frm").datepicker({
-            format: 'M d, yyyy',
+            format: CompanyDate.datepickerFormat(),
             changeMonth: false,
             changeYear: false,
             startDate: 0,
@@ -239,7 +239,7 @@ echo $this->Form->create(null , array('name' => 'taskcsvForm', 'id' => 'taskcsvF
             var start_date = document.getElementById('cst_frm');
             var end_date = document.getElementById('cst_to');
             var errMsg;
-            if (Date.parse(start_date.value) > Date.parse(end_date.value)) {
+            if (CompanyDate.toDate(start_date.value) > CompanyDate.toDate(end_date.value)) {
                 errMsg = "<?php echo __('From Date cannot exceed To Date');?>!";
                 end_date.focus();
                 done = 0;

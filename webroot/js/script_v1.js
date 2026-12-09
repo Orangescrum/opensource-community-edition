@@ -3171,14 +3171,14 @@ function custom_date_field() {
     $('.custom_field_datpicker').each(function() {
         var raw = $.trim($(this).val());
         if (raw) {
-            var m = moment(raw, ['DD/MM/YYYY', 'MMM D, YYYY', 'YYYY-MM-DD', 'MM/DD/YYYY'], true);
+            var m = moment(raw, ['DD/MM/YYYY', CompanyDate.momentFormat(), 'YYYY-MM-DD', 'MM/DD/YYYY'], true);
             if (m.isValid()) {
-                $(this).val(m.format('MMM D, YYYY'));
+                $(this).val(m.format(CompanyDate.momentFormat()));
             }
         }
     });
     $('.custom_field_datpicker').datepicker({
-        format: "M d, yyyy",
+        format: CompanyDate.datepickerFormat(),
         todayHighlight: true,
         changeMonth: false,
         changeYear: false,
@@ -4208,7 +4208,7 @@ function case_quick(easycase, obj) {
             if (easycase.due_date != '01/01/1970') {
                 localStorage.setItem("change_reason_duedt", easycase.due_date);
                 $('#CS_due_date').val(easycase.due_date);
-                $('#due_date').val(moment(easycase.due_date).format('MMM DD, YYYY'));
+                $('#due_date').val(moment(easycase.due_date).format(CompanyDate.momentFormat()));
                 $('#date_dd').val(easycase.formatted_due_date);
             } else {
                 $('#CS_due_date').val('');
@@ -4221,7 +4221,7 @@ function case_quick(easycase, obj) {
         if (easycase.gantt_start_date) {
             if (easycase.gantt_start_date != '01/01/1970') {
                 $('#CS_start_date').val(moment(easycase.start_date).format('MM/DD/YYYY'));
-                $('#start_date').val(moment(easycase.start_date).format('MMM DD, YYYY'));
+                $('#start_date').val(moment(easycase.start_date).format(CompanyDate.momentFormat()));
             } else {
                 $('#CS_start_date').val('');
                 $('#start_date').val('');
@@ -4247,7 +4247,7 @@ function case_quick(easycase, obj) {
         if (dateText) {
             if (dateText != '1970-01-01') {
                 $('#CS_start_date').val(moment(dateText, ['YYYY-MM-DD']).format('MM/DD/YYYY'));
-                $('#start_date').val(moment(dateText, ['YYYY-MM-DD']).format('MMM DD, YYYY'));
+                $('#start_date').val(moment(dateText, ['YYYY-MM-DD']).format(CompanyDate.momentFormat()));
             } else {
                 $('#CS_start_date').val('');
                 $('#start_date').val('');
@@ -4995,8 +4995,8 @@ function projectAdd(txtProj, shortname, txtstart, txtend, txtesthr, loader, btn)
         }
         var start = $('#' + txtstart).val();
         var end = $('#' + txtend).val();
-        start = new Date(start);
-        end = new Date(end);
+        start = CompanyDate.toDate(start);
+        end = CompanyDate.toDate(end);
         if (end.getTime() < start.getTime()) {
             msg = _("You can not enter end date less than start date !");
             $('#err_msg').show().html(msg);
@@ -5049,8 +5049,8 @@ function projectAdd(txtProj, shortname, txtstart, txtend, txtesthr, loader, btn)
         $('#' + btn).hide();
         var start = $('#' + txtstart).val();
         var end = $('#' + txtend).val();
-        start = new Date(start);
-        end = new Date(end);
+        start = CompanyDate.toDate(start);
+        end = CompanyDate.toDate(end);
         if (end.getTime() < start.getTime()) {
             msg = _("You can not enter end date less than start date !");
             $('#err_enddate').html(msg);
@@ -7231,8 +7231,8 @@ function submitProject(proj, shrt, esthrid, startid, endid, page) {
     }
     var start = $('#' + startid).val();
     var end = $('#' + endid).val();
-    start = new Date(start);
-    end = new Date(end);
+    start = CompanyDate.toDate(start);
+    end = CompanyDate.toDate(end);
     if (end.getTime() < start.getTime()) {
         msg = _("You can not enter end date less than start date !");
         $('#err_msg').show();
@@ -11193,7 +11193,7 @@ function showProjectName(name, id, mid, tskgrp, assignto, d_date) {
                     case_quick();
                     if (d_date != '' && typeof d_date != 'undefined') {
                         $('#due_date').val(d_date);
-                        $('#CS_due_date').val(moment(d_date).format('MM/DD/YYYY'));
+                        $('#CS_due_date').val(CompanyDate.parse(d_date).format('MM/DD/YYYY'));
                     }
                 }
             }
@@ -11214,7 +11214,7 @@ function showProjectName(name, id, mid, tskgrp, assignto, d_date) {
                 case_quick();
                 if (d_date != '' && typeof d_date != 'undefined') {
                     $('#due_date').val(d_date);
-                    $('#CS_due_date').val(moment(d_date).format('MM/DD/YYYY'));
+                    $('#CS_due_date').val(CompanyDate.parse(d_date).format('MM/DD/YYYY'));
                 }
                 $('#prjchange_loader').hide();
                 $('#caseLoader').hide();
@@ -11271,7 +11271,7 @@ function showProjectNameNew(name, id, mid, tskgrp, assignto, d_date) {
                     case_quick();
                     if (d_date != '' && typeof d_date != 'undefined') {
                         $('#due_date').val(d_date);
-                        $('#CS_due_date').val(moment(d_date).format('MM/DD/YYYY'));
+                        $('#CS_due_date').val(CompanyDate.parse(d_date).format('MM/DD/YYYY'));
                     }
                 }
             }
@@ -11292,7 +11292,7 @@ function showProjectNameNew(name, id, mid, tskgrp, assignto, d_date) {
                 case_quick();
                 if (d_date != '' && typeof d_date != 'undefined') {
                     $('#due_date').val(d_date);
-                    $('#CS_due_date').val(moment(d_date).format('MM/DD/YYYY'));
+                    $('#CS_due_date').val(CompanyDate.parse(d_date).format('MM/DD/YYYY'));
                 }
                 $('#caseLoader').hide();
             }
@@ -11761,18 +11761,18 @@ function showRecurringTask(attrVal) {
         $('#recurring_task_block').show();
         var case_end_date = '';
         if ($("#CS_due_date").val() != '' && $("#CS_due_date").val() != 'No Due Date') {
-            case_end_date = moment($("#CS_due_date").val()).format('MMM DD, YYYY');
+            case_end_date = CompanyDate.parseInternal($("#CS_due_date").val()).format(CompanyDate.momentFormat());
             $('#recurrence_start_date_formatted').val(case_end_date);
-            $('#recurrence_start_date').val(moment($("#CS_due_date").val()).format('YYYY-MM-DD'));
-            $('#CSrepeat_start_date').val(moment($("#CS_due_date").val()).format('YYYY-MM-DD'));
+            $('#recurrence_start_date').val(CompanyDate.parseInternal($("#CS_due_date").val()).format('YYYY-MM-DD'));
+            $('#CSrepeat_start_date').val(CompanyDate.parseInternal($("#CS_due_date").val()).format('YYYY-MM-DD'));
         } else if ($("#CS_start_date").val() != '' && $("#CS_start_date").val() != 'No Start Date') {
-            case_end_date = moment($("#CS_start_date").val()).format('MMM DD, YYYY');
+            case_end_date = CompanyDate.parseInternal($("#CS_start_date").val()).format(CompanyDate.momentFormat());
             $('#recurrence_start_date_formatted').val(case_end_date);
-            $('#recurrence_start_date').val(moment($("#CS_start_date").val()).format('YYYY-MM-DD'));
-            $('#CSrepeat_start_date').val(moment($("#CS_start_date").val()).format('YYYY-MM-DD'));
+            $('#recurrence_start_date').val(CompanyDate.parseInternal($("#CS_start_date").val()).format('YYYY-MM-DD'));
+            $('#CSrepeat_start_date').val(CompanyDate.parseInternal($("#CS_start_date").val()).format('YYYY-MM-DD'));
         } else {
             var today = new Date();
-            case_end_date = moment(today).format('MMM DD, YYYY');
+            case_end_date = moment(today).format(CompanyDate.momentFormat());
             $('#recurrence_start_date_formatted').val(case_end_date);
             $('#recurrence_start_date').val(moment(today).format('YYYY-MM-DD'));
             $('#CSrepeat_start_date').val(moment(today).format('YYYY-MM-DD'));
@@ -11785,21 +11785,21 @@ function showRecurringTask(attrVal) {
         $('#CSrepeat_type').val('Weekly');
         $('#occurrence').val('1');
         $("#recurrence_start_date_formatted").datepicker({
-            format: 'M d, yyyy',
+            format: CompanyDate.datepickerFormat(),
             todayHighlight: true,
             changeMonth: false,
             changeYear: false,
             startDate: '0d',
             hideIfNoPrevNext: true,
-            setDate: moment(case_end_date).format('MMM DD, YYYY'),
+            setDate: CompanyDate.parse(case_end_date).format(CompanyDate.momentFormat()),
             autoclose: true
         }).on("changeDate", function () {
             var dateText = $("#recurrence_start_date_formatted").datepicker('getFormattedDate');
-            $('#recurrence_start_date').val(moment(dateText).format('YYYY-MM-DD'));
+            $('#recurrence_start_date').val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
         });
         var repeatEnd = '+' + eval(365 * 7) + 'd';
         $("#recurrence_end_date_formatted").datepicker({
-            format: 'M d, yyyy',
+            format: CompanyDate.datepickerFormat(),
             todayHighlight: true,
             changeMonth: false,
             changeYear: false,
@@ -11809,7 +11809,7 @@ function showRecurringTask(attrVal) {
             autoclose: true
         }).on("changeDate", function () {
             var dateText = $("#recurrence_end_date_formatted").datepicker('getFormattedDate');
-            $('#recurrence_end_date').val(moment(dateText).format('YYYY-MM-DD'));
+            $('#recurrence_end_date').val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
         });
         if ($("#CSeasycaseid").val() != '') {
             $.post(HTTP_ROOT + "easycases/ajax_task_recurring", {
@@ -11880,18 +11880,18 @@ function showRecurringTask(attrVal) {
                     var RecurStartDate = res['recurringData'][0]['RecurringEasycase']['start_date'];
                     var RecurEndDate = res['recurringData'][0]['RecurringEasycase']['end_date'];
                     if (RecurStartDate) {
-                        $('#recurrence_start_date_formatted').val(moment(RecurStartDate).format('MMM DD, YYYY'));
+                        $('#recurrence_start_date_formatted').val(moment(RecurStartDate).format(CompanyDate.momentFormat()));
                         $('#recurrence_start_date').val(moment(RecurStartDate).format('YYYY-MM-DD'));
                     } else {
-                        $('#recurrence_start_date_formatted').val(moment().format('MMM DD, YYYY'));
+                        $('#recurrence_start_date_formatted').val(moment().format(CompanyDate.momentFormat()));
                         $('#recurrence_start_date').val(moment().format('YYYY-MM-DD'));
                     }
                     if (RecurEndDate) {
-                        $('#recurrence_end_date_formatted').val(moment(RecurEndDate).format('MMM DD, YYYY'));
+                        $('#recurrence_end_date_formatted').val(moment(RecurEndDate).format(CompanyDate.momentFormat()));
                         $('#recurrence_end_date').val(moment(RecurEndDate).format('YYYY-MM-DD'));
                         $("#end_by").prop('checked', true);
                     } else {
-                        $('#recurrence_end_date_formatted').val(moment(RecurStartDate).add(10, 'days').format('MMM DD, YYYY'));
+                        $('#recurrence_end_date_formatted').val(moment(RecurStartDate).add(10, 'days').format(CompanyDate.momentFormat()));
                         $('#recurrence_end_date').val(moment(RecurStartDate).add(10, 'days').format('YYYY-MM-DD'));
                     }
                     if (res['recurringData'][0]['RecurringEasycase']['occurrences'] > 0) {
@@ -11945,16 +11945,16 @@ function addTaskEvents(objid) {
             var case_end_date = '';
             if (hidden_val != '' && hidden_val != 'No Due Date') {
                 $('#start_datePicker').val(hidden_val);
-                $("#end_datePicker").val(moment(hidden_val).format('MMM DD, YYYY'));
+                $("#end_datePicker").val(moment(hidden_val).format(CompanyDate.momentFormat()));
             } else {
                 var today = new Date();
-                case_end_date = formatDate('MMM DD, YYYY', today);
+                case_end_date = formatDate(CompanyDate.momentFormat(), today);
                 $('#start_datePicker').val(case_end_date);
                 $("#end_datePicker").val(case_end_date);
             }
             $("#date_dd").html(hidden_val);
             $("#CS_due_date").val(hidden_val);
-            $("#CS_repeat_start_date").val(formatDate('MMM DD, YYYY', hidden_val));
+            $("#CS_repeat_start_date").val(formatDate(CompanyDate.momentFormat(), hidden_val));
             $("#start_datePicker").datepicker("setStartDate", case_end_date);
         } else if (path == "opt2") { } else if (path == "opt4") {
             $("#CS_milestone").val(getSelectedValue("opt4"));
@@ -12021,7 +12021,7 @@ function addTaskEvents(objid) {
         }
     });
     $("#start_date,#due_date").datepicker({
-        format: 'M d, yyyy',
+        format: CompanyDate.datepickerFormat(),
         todayHighlight: true,
         changeMonth: false,
         changeYear: false,
@@ -12032,16 +12032,16 @@ function addTaskEvents(objid) {
         if ($(ev.target).attr('id') == 'start_date') {
             var dateText = $("#start_date").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_start_date").val(moment(dateText).format('YYYY-MM-DD'));
-                $("#start_datePicker").val(moment(dateText).format('MMM DD, YYYY'));
+                $("#CS_start_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
+                $("#start_datePicker").val(CompanyDate.parse(dateText).format(CompanyDate.momentFormat()));
                 $("#end_datePicker").datepicker("setStartDate", dateText);
                 $("#due_date").datepicker("setStartDate", dateText);
             }
         } else {
             var dateText = $("#due_date").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_due_date").val(moment(dateText).format('YYYY-MM-DD'));
-                $("#end_datePicker").val(moment(dateText).format('MMM DD, YYYY'));
+                $("#CS_due_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
+                $("#end_datePicker").val(CompanyDate.parse(dateText).format(CompanyDate.momentFormat()));
                 $("#start_datePicker").datepicker("setEndDate", dateText);
                 $("#start_date").datepicker("setEndDate", dateText);
             }
@@ -12049,20 +12049,20 @@ function addTaskEvents(objid) {
     }).on("hide", function (ev) {
         if ($(ev.target).attr('id') == 'start_date') {
             if ($('#start_date').val() == '') {
-                if (moment($('#CS_start_date').val()).format('MMM DD, YYYY') != 'Invalid date') {
-                    $('#start_date').val(moment($('#CS_start_date').val()).format('MMM DD, YYYY'));
+                if (CompanyDate.parseInternal($('#CS_start_date').val()).format(CompanyDate.momentFormat()) != 'Invalid date') {
+                    $('#start_date').val(CompanyDate.parseInternal($('#CS_start_date').val()).format(CompanyDate.momentFormat()));
                 }
             }
         } else {
             if ($('#due_date').val() == '') {
-                if (moment($('#CS_due_date').val()).format('MMM DD, YYYY') != 'Invalid date') {
-                    $('#due_date').val(moment($('#CS_due_date').val()).format('MMM DD, YYYY'));
+                if (CompanyDate.parseInternal($('#CS_due_date').val()).format(CompanyDate.momentFormat()) != 'Invalid date') {
+                    $('#due_date').val(CompanyDate.parseInternal($('#CS_due_date').val()).format(CompanyDate.momentFormat()));
                 }
             }
         }
     });
     $("#start_date_epic,#due_date_epic").datepicker({
-        format: 'M d, yyyy',
+        format: CompanyDate.datepickerFormat(),
         todayHighlight: true,
         changeMonth: false,
         changeYear: false,
@@ -12073,16 +12073,16 @@ function addTaskEvents(objid) {
         if ($(ev.target).attr('id') == 'start_date_epic') {
             var dateText = $("#start_date_epic").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_start_date").val(moment(dateText).format('YYYY-MM-DD'));
-                $("#start_datePicker").val(moment(dateText).format('MMM DD, YYYY'));
+                $("#CS_start_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
+                $("#start_datePicker").val(CompanyDate.parse(dateText).format(CompanyDate.momentFormat()));
                 $("#end_datePicker").datepicker("setStartDate", dateText);
                 $("#due_date_epic").datepicker("setStartDate", dateText);
             }
         } else {
             var dateText = $("#due_date_epic").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_due_date").val(moment(dateText).format('YYYY-MM-DD'));
-                $("#end_datePicker").val(moment(dateText).format('MMM DD, YYYY'));
+                $("#CS_due_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
+                $("#end_datePicker").val(CompanyDate.parse(dateText).format(CompanyDate.momentFormat()));
                 $("#start_datePicker").datepicker("setEndDate", dateText);
                 $("#start_date_epic").datepicker("setEndDate", dateText);
             }
@@ -12090,20 +12090,20 @@ function addTaskEvents(objid) {
     }).on("hide", function (ev) {
         if ($(ev.target).attr('id') == 'start_date_epic') {
             if ($('#start_date_epic').val() == '') {
-                if (moment($('#CS_start_date').val()).format('MMM DD, YYYY') != 'Invalid date') {
-                    $('#start_date_epic').val(moment($('#CS_start_date').val()).format('MMM DD, YYYY'));
+                if (CompanyDate.parseInternal($('#CS_start_date').val()).format(CompanyDate.momentFormat()) != 'Invalid date') {
+                    $('#start_date_epic').val(CompanyDate.parseInternal($('#CS_start_date').val()).format(CompanyDate.momentFormat()));
                 }
             }
         } else {
             if ($('#due_date_epic').val() == '') {
-                if (moment($('#CS_due_date').val()).format('MMM DD, YYYY') != 'Invalid date') {
-                    $('#due_date_epic').val(moment($('#CS_due_date').val()).format('MMM DD, YYYY'));
+                if (CompanyDate.parseInternal($('#CS_due_date').val()).format(CompanyDate.momentFormat()) != 'Invalid date') {
+                    $('#due_date_epic').val(CompanyDate.parseInternal($('#CS_due_date').val()).format(CompanyDate.momentFormat()));
                 }
             }
         }
     });
     $("#start_date_feature,#due_date_feature").datepicker({
-        format: 'M d, yyyy',
+        format: CompanyDate.datepickerFormat(),
         todayHighlight: true,
         changeMonth: false,
         changeYear: false,
@@ -12114,16 +12114,16 @@ function addTaskEvents(objid) {
         if ($(ev.target).attr('id') == 'start_date_feature') {
             var dateText = $("#start_date_feature").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_start_date").val(moment(dateText).format('YYYY-MM-DD'));
-                $("#start_datePicker").val(moment(dateText).format('MMM DD, YYYY'));
+                $("#CS_start_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
+                $("#start_datePicker").val(CompanyDate.parse(dateText).format(CompanyDate.momentFormat()));
                 $("#end_datePicker").datepicker("setStartDate", dateText);
                 $("#due_date_feature").datepicker("setStartDate", dateText);
             }
         } else {
             var dateText = $("#due_date_feature").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_due_date").val(moment(dateText).format('YYYY-MM-DD'));
-                $("#end_datePicker").val(moment(dateText).format('MMM DD, YYYY'));
+                $("#CS_due_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
+                $("#end_datePicker").val(CompanyDate.parse(dateText).format(CompanyDate.momentFormat()));
                 $("#start_datePicker").datepicker("setEndDate", dateText);
                 $("#start_date_feature").datepicker("setEndDate", dateText);
             }
@@ -12131,14 +12131,14 @@ function addTaskEvents(objid) {
     }).on("hide", function (ev) {
         if ($(ev.target).attr('id') == 'start_date_feature') {
             if ($('#start_date_feature').val() == '') {
-                if (moment($('#CS_start_date').val()).format('MMM DD, YYYY') != 'Invalid date') {
-                    $('#start_date_feature').val(moment($('#CS_start_date').val()).format('MMM DD, YYYY'));
+                if (CompanyDate.parseInternal($('#CS_start_date').val()).format(CompanyDate.momentFormat()) != 'Invalid date') {
+                    $('#start_date_feature').val(CompanyDate.parseInternal($('#CS_start_date').val()).format(CompanyDate.momentFormat()));
                 }
             }
         } else {
             if ($('#due_date_feature').val() == '') {
-                if (moment($('#CS_due_date').val()).format('MMM DD, YYYY') != 'Invalid date') {
-                    $('#due_date_feature').val(moment($('#CS_due_date').val()).format('MMM DD, YYYY'));
+                if (CompanyDate.parseInternal($('#CS_due_date').val()).format(CompanyDate.momentFormat()) != 'Invalid date') {
+                    $('#due_date_feature').val(CompanyDate.parseInternal($('#CS_due_date').val()).format(CompanyDate.momentFormat()));
                 }
             }
         }
@@ -16220,9 +16220,9 @@ function createlog(casesid) {
             $(".slct_task >span").html(_("Select The Task To Log Time"));
             $(".slct_task >span").removeClass('not_empty');
             if (clkdDateExst) {
-                $("#workeddt1").val(formatDate('MMM DD, YYYY', clkdDateExst));
+                $("#workeddt1").val(formatDate(CompanyDate.momentFormat(), clkdDateExst));
                 $("#workeddt1").datepicker({
-                    format: 'MMM DD, YYYY',
+                    format: CompanyDate.datepickerFormat(),
                     todayHighlight: true,
                     changeMonth: false,
                     changeYear: false,
@@ -16233,7 +16233,7 @@ function createlog(casesid) {
                 redirectToTimelogList = 0;
             } else {
                 $("#workeddt1").datepicker({
-                    format: 'MMM DD, YYYY',
+                    format: CompanyDate.datepickerFormat(),
                     todayHighlight: true,
                     changeMonth: false,
                     changeYear: false,
@@ -17646,7 +17646,7 @@ function enableTextBox(type) {
         $('#end_datePicker').datepicker('remove');
         var repeatEnd = '+' + eval(365 * 7) + 'd';
         $("#end_datePicker").datepicker({
-            format: 'M d, yyyy',
+            format: CompanyDate.datepickerFormat(),
             todayHighlight: true,
             changeMonth: false,
             changeYear: false,
@@ -17656,7 +17656,7 @@ function enableTextBox(type) {
             autoclose: true
         }).on("changeDate", function () {
             var dateText = $("#end_datePicker").datepicker('getFormattedDate');
-            $('#CSrepeat_due_date').val(moment(dateText).format('YYYY-MM-DD'));
+            $('#CSrepeat_due_date').val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
         });
         $('#occurrence').attr('disabled', 'disabled');
     }
@@ -17859,7 +17859,7 @@ function changeRepeatVal(obj) {
     $('#CSrepeat_type').val(repeatText);
     $('#end_datePicker').datepicker('remove');
     $("#end_datePicker").datepicker({
-        format: 'M d, yyyy',
+        format: CompanyDate.datepickerFormat(),
         todayHighlight: true,
         changeMonth: false,
         changeYear: false,
@@ -17870,7 +17870,7 @@ function changeRepeatVal(obj) {
         clearBtn: true
     }).on("changeDate", function () {
         var dateText = $("#end_datePicker").datepicker('getFormattedDate');
-        $('#CSrepeat_due_date').val(moment(dateText).format('YYYY-MM-DD'));
+        $('#CSrepeat_due_date').val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
     });
 }
 
@@ -19906,12 +19906,12 @@ function setStartDueDt() {
         arr = $("#estimated_hours").val().split(":");
         tothr = parseInt(arr[0]);
         totday = Math.ceil(tothr / COMPANY_WORK_HOUR);
-        var wdate = addWeekdays(moment($("#start_date").val()), totday - 1);
-        $('#due_date').val(moment(wdate).format('MMM DD, YYYY'));
+        var wdate = addWeekdays(CompanyDate.parse($("#start_date").val()), totday - 1);
+        $('#due_date').val(moment(wdate).format(CompanyDate.momentFormat()));
         $('#CS_due_date').val(moment(wdate).format('YYYY-MM-DD'));
     }
     if ($("#estimated_hours").val().trim() != "" && $("#estimated_hours").val().trim() != "0:00" && $("#estimated_hours").val().trim() != "00:00" && ($("#due_date").val() != "" || $("#due_date").val().trim() == 'Invalid date') && ($("#start_date").val().trim() == "" || $("#start_date").val().trim() == 'Invalid date')) {
-        $('#start_date').val(moment().format('MMM DD, YYYY'));
+        $('#start_date').val(moment().format(CompanyDate.momentFormat()));
         $("#CS_start_date").val(moment().format('YYYY-MM-DD'));
     }
     if (PAGE_NAME == 'resourceAvailability' || (CONTROLLER == 'resourceavailabilitynew' && PAGE_NAME == 'index')) {
@@ -19923,12 +19923,12 @@ function setStartDueDt() {
             arr = $("#estimated_hours").val().split(":");
             tothr = parseInt(arr[0]);
             totday = Math.ceil(tothr / COMPANY_WORK_HOUR);
-            var wdate = addWeekdays(moment($("#start_date").val()), totday - 1);
-            $('#due_date').val(moment(wdate).format('MMM DD, YYYY'));
+            var wdate = addWeekdays(CompanyDate.parse($("#start_date").val()), totday - 1);
+            $('#due_date').val(moment(wdate).format(CompanyDate.momentFormat()));
             $('#CS_due_date').val(moment(wdate).format('YYYY-MM-DD'));
         }
         if ($("#estimated_hours").val().trim() != "" && $("#estimated_hours").val().trim() != "0:00" && $("#estimated_hours").val().trim() != "00:00" && ($("#due_date").val() != "" || $("#due_date").val().trim() == 'Invalid date') && ($("#start_date").val().trim() == "" || $("#start_date").val().trim() == 'Invalid date')) {
-            $('#start_date').val(moment().format('MMM DD, YYYY'));
+            $('#start_date').val(moment().format(CompanyDate.momentFormat()));
             $("#CS_start_date").val(moment().format('YYYY-MM-DD'));
         }
     }
@@ -20974,7 +20974,7 @@ function addSubtaskPopup(project_uniq_id, task_id, proj_id, casuid, title, task_
         });
     }
     $("#sub_start_date,#sub_due_date").datepicker({
-        format: 'M d, yyyy',
+        format: CompanyDate.datepickerFormat(),
         todayHighlight: true,
         changeMonth: false,
         changeYear: false,
@@ -20985,27 +20985,27 @@ function addSubtaskPopup(project_uniq_id, task_id, proj_id, casuid, title, task_
         if ($(ev.target).attr('id') == 'sub_start_date') {
             var dateText = $("#sub_start_date").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_sub_start_date").val(moment(dateText).format('YYYY-MM-DD'));
+                $("#CS_sub_start_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
                 $("#sub_due_date").datepicker("setStartDate", dateText);
             }
         } else {
             var dateText = $("#sub_due_date").datepicker('getFormattedDate');
             if (dateText != 'Invalid date') {
-                $("#CS_sub_due_date").val(moment(dateText).format('YYYY-MM-DD'));
+                $("#CS_sub_due_date").val(CompanyDate.parse(dateText).format('YYYY-MM-DD'));
                 $("#sub_start_date").datepicker("setEndDate", dateText);
             }
         }
     }).on("hide", function (ev) {
         if ($(ev.target).attr('id') == 'sub_start_date') {
             if ($('#sub_start_date').val() == '') {
-                if (moment($('#CS_sub_start_date').val()).format('MMM DD, YYYY') != 'Invalid date') {
-                    $('#sub_start_date').val(moment($('#CS_sub_start_date').val()).format('MMM DD, YYYY'));
+                if (CompanyDate.parseInternal($('#CS_sub_start_date').val()).format(CompanyDate.momentFormat()) != 'Invalid date') {
+                    $('#sub_start_date').val(CompanyDate.parseInternal($('#CS_sub_start_date').val()).format(CompanyDate.momentFormat()));
                 }
             }
         } else {
             if ($('#sub_due_date').val() == '') {
-                if (moment($('#CS_sub_due_date').val()).format('MMM DD, YYYY') != 'Invalid date') {
-                    $('#sub_due_date').val(moment($('#CS_sub_due_date').val()).format('MMM DD, YYYY'));
+                if (CompanyDate.parseInternal($('#CS_sub_due_date').val()).format(CompanyDate.momentFormat()) != 'Invalid date') {
+                    $('#sub_due_date').val(CompanyDate.parseInternal($('#CS_sub_due_date').val()).format(CompanyDate.momentFormat()));
                 }
             }
         }
@@ -21127,12 +21127,12 @@ function setSubStartDueDt() {
         arr = $("#sub_estimated_hours").val().split(":");
         tothr = parseInt(arr[0]);
         totday = Math.ceil(tothr / COMPANY_WORK_HOUR);
-        var wdate = addWeekdays(moment($("#sub_start_date").val()), totday - 1);
-        $('#sub_due_date').val(moment(wdate).format('MMM DD, YYYY'));
+        var wdate = addWeekdays(CompanyDate.parse($("#sub_start_date").val()), totday - 1);
+        $('#sub_due_date').val(moment(wdate).format(CompanyDate.momentFormat()));
         $('#CS_sub_due_date').val(moment(wdate).format('YYYY-MM-DD'));
     }
     if ($("#sub_estimated_hours").val().trim() != "" && $("#sub_estimated_hours").val().trim() != "0:00" && $("#sub_estimated_hours").val().trim() != "00:00" && ($("#sub_due_date").val() != "" || $("#sub_due_date").val().trim() == 'Invalid date') && ($("#sub_start_date").val().trim() == "" || $("#sub_start_date").val().trim() == 'Invalid date')) {
-        $('#sub_start_date').val(moment().format('MMM DD, YYYY'));
+        $('#sub_start_date').val(moment().format(CompanyDate.momentFormat()));
         $("#CS_sub_start_date").val(moment().format('YYYY-MM-DD'));
     }
 }
@@ -21335,14 +21335,14 @@ function setDurations(duration, type) {
     var end_date = '';
     var start_date_obj = '';
     if (start_date == '' || start_date == 'Invalid date') {
-        start_date_obj = moment(new Date(moment().format('MMM DD, YYYY')));
+        start_date_obj = moment().startOf('day');
         if (start_date_obj.format('dddd') != 'Saturday' && start_date_obj.format('dddd') != 'Sunday') {
-            start_date = start_date_obj.format('MMM DD, YYYY');
+            start_date = start_date_obj.format(CompanyDate.momentFormat());
         } else {
             if (start_date_obj.format('dddd') != 'Saturday') {
-                start_date = start_date_obj.add(2, 'day').format('MMM DD, YYYY');
+                start_date = start_date_obj.add(2, 'day').format(CompanyDate.momentFormat());
             } else {
-                start_date = start_date_obj.add(1, 'day').format('MMM DD, YYYY');
+                start_date = start_date_obj.add(1, 'day').format(CompanyDate.momentFormat());
             }
         }
         start_date_obj = moment(new Date(start_date));
@@ -21357,7 +21357,7 @@ function setDurations(duration, type) {
         b = start_date_obj.add(i, 'day').format('dddd');
         if (b != 'Saturday' && b != 'Sunday') {
             j++;
-            end_date = start_date_obj.format('MMM DD, YYYY');
+            end_date = start_date_obj.format(CompanyDate.momentFormat());
         }
         start_date_obj = moment(new Date(start_date));
     }
@@ -26007,8 +26007,8 @@ function programAdd(txtProm, shortname, txtstart, txtend, txtesthr, loader, btn)
         }
         var start = $('#' + txtstart).val();
         var end = $('#' + txtend).val();
-        start = new Date(start);
-        end = new Date(end);
+        start = CompanyDate.toDate(start);
+        end = CompanyDate.toDate(end);
         if (end.getTime() < start.getTime()) {
             msg = _("You can not enter end date less than start date !");
             $('#err_msg').show().html(msg);
@@ -26061,8 +26061,8 @@ function programAdd(txtProm, shortname, txtstart, txtend, txtesthr, loader, btn)
         $('#' + btn).hide();
         var start = $('#' + txtstart).val();
         var end = $('#' + txtend).val();
-        start = new Date(start);
-        end = new Date(end);
+        start = CompanyDate.toDate(start);
+        end = CompanyDate.toDate(end);
         if (end.getTime() < start.getTime()) {
             msg = _("You can not enter end date less than start date !");
             $('#err_enddate').html(msg);
