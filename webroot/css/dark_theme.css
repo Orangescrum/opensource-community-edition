@@ -648,3 +648,21 @@ html[data-os-appearance="dark"] .custom-navbar .navbar-brand.nav-logo img,
 html[data-os-appearance="dark"] .custom-navbar .logo_cmpany_name img {
     filter: invert(1) hue-rotate(180deg);
 }
+
+/* Vuetify 3 view tabs (My Works / Tasks / Subtask view / Kanban ...) on the task views page render
+   #2e2e2e text on the dark surface (the v-theme--light variant). Give them readable ink. */
+html[data-os-appearance="dark"] .v-slide-group .v-btn.v-theme--light,
+html[data-os-appearance="dark"] .v-slide-group .v-btn.v-theme--light .v-btn__content {
+    color: var(--os-ink-muted) !important;
+}
+html[data-os-appearance="dark"] .v-slide-group .v-btn.v-theme--light.v-btn--active,
+html[data-os-appearance="dark"] .v-slide-group .v-btn.v-theme--light.v-btn--active .v-btn__content {
+    color: var(--os-ink) !important;
+}
+
+/* Legacy task list (dashboard#/tasks): the listing panel and its loading skeleton are hardcoded white. */
+html[data-os-appearance="dark"] .task_listing,
+html[data-os-appearance="dark"] .preloader_task {
+    background-color: var(--os-surface) !important;
+    color: var(--os-ink);
+}
