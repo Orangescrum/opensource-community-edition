@@ -1,0 +1,650 @@
+/**
+ * dark_theme.css
+ * Dark appearance for the logged-in app shell. Everything is scoped under
+ * html[data-os-appearance="dark"] (set by js/dark_mode.js), so light mode is
+ * untouched. Load LAST so it wins the cascade; the attribute prefix also gives it
+ * higher specificity than the page stylesheets.
+ *
+ * Palette mirrors the Orangescrum v4 dark design tokens.
+ */
+
+/* ------------------------------------------------------------------ tokens */
+html[data-os-appearance="dark"] {
+    color-scheme: dark;
+
+    --os-ink: #e6e8eb;
+    --os-ink-muted: #a6acb5;
+    --os-ink-faint: #727a84;
+    --os-surface: #1e2024;
+    --os-panel: #141518;
+    --os-panel-2: #282b31;
+    --os-border: #34383f;
+    --os-border-strong: #474c54;
+    --os-hover: rgba(255, 255, 255, .07);
+    --os-link: #6cb6ff;
+    --os-shadow: 0 4px 12px rgba(0, 0, 0, .55), 0 2px 4px rgba(0, 0, 0, .4);
+    --os-scrim: rgba(0, 0, 0, .62);
+}
+
+/* ---------------------------------------------------------- toggle button */
+/* Font-independent SVG icon with an explicit colour (the theme accent, falling back to
+   a fixed orange) on a faint pill, so it is visible in every theme and header colour. */
+html .profile-bar > li.appearance_navli {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    padding: 0 6px;
+    cursor: pointer;
+}
+.appearance_navli .os-appearance-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(128, 128, 128, .14);
+    color: var(--primary, #e2600d);
+    transition: background-color .15s ease;
+}
+.appearance_navli:hover .os-appearance-btn { background: rgba(128, 128, 128, .26); }
+.appearance_navli .os-icon { display: block; width: 20px; height: 20px; stroke: currentColor; fill: none; }
+.appearance_navli .os-icon-sun { display: none; }
+html[data-os-appearance="dark"] .appearance_navli .os-icon-sun { display: block; }
+html[data-os-appearance="dark"] .appearance_navli .os-icon-moon { display: none; }
+html[data-os-appearance="dark"] .appearance_navli .os-appearance-btn { color: #fbbf24; background: rgba(255, 255, 255, .1); }
+.appearance_navli:focus-visible .os-appearance-btn { outline: 2px solid currentColor; outline-offset: 1px; }
+
+/* ------------------------------------------------------------- page chrome */
+html[data-os-appearance="dark"] body,
+html[data-os-appearance="dark"] .wrapper,
+html[data-os-appearance="dark"] .main-content,
+html[data-os-appearance="dark"] #main-content,
+html[data-os-appearance="dark"] .content-wrapper,
+html[data-os-appearance="dark"] .container-fluid {
+    background-color: var(--os-panel);
+    color: var(--os-ink);
+}
+
+html[data-os-appearance="dark"] h1,
+html[data-os-appearance="dark"] h2,
+html[data-os-appearance="dark"] h3,
+html[data-os-appearance="dark"] h4,
+html[data-os-appearance="dark"] h5,
+html[data-os-appearance="dark"] h6,
+html[data-os-appearance="dark"] label,
+html[data-os-appearance="dark"] .control-label,
+html[data-os-appearance="dark"] legend {
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .text-muted,
+html[data-os-appearance="dark"] small,
+html[data-os-appearance="dark"] .help-block {
+    color: var(--os-ink-muted);
+}
+html[data-os-appearance="dark"] hr { border-color: var(--os-border); }
+
+/* ------------------------------------------------------------------ header */
+html[data-os-appearance="dark"] .custom-navbar,
+html[data-os-appearance="dark"] .navbar,
+html[data-os-appearance="dark"] .custom-navbar.nav_inr_menu .right_pfl_menu,
+html[data-os-appearance="dark"] .custom-navbar.nav_inr_menu .right_pfl_menu.cmn_white_bg,
+html[data-os-appearance="dark"] .custom-navbar.nav_inr_menu .logo_cmpnay_name_toggle.cmn_white_bg {
+    background: var(--os-surface) !important;
+    border-color: var(--os-border) !important;
+    box-shadow: 0 1px 0 var(--os-border);
+}
+html[data-os-appearance="dark"] .custom-navbar .navbar-brand,
+html[data-os-appearance="dark"] .custom-navbar .navbar-nav > li > a,
+html[data-os-appearance="dark"] .custom-navbar .profile-bar > li,
+html[data-os-appearance="dark"] .custom-navbar .material-icons,
+html[data-os-appearance="dark"] .custom-navbar .sidebar-toggle,
+html[data-os-appearance="dark"] .custom-navbar .logo_cmpany_name,
+html[data-os-appearance="dark"] .custom-navbar .top_project_name {
+    color: var(--os-ink) !important;
+}
+html[data-os-appearance="dark"] .custom-navbar .profile-bar > li:hover,
+html[data-os-appearance="dark"] .custom-navbar .navbar-nav > li > a:hover {
+    background: var(--os-hover) !important;
+}
+html[data-os-appearance="dark"] .custom-navbar .icon-bar { background-color: var(--os-ink); }
+html[data-os-appearance="dark"] .custom-navbar .toggle-icon { color: var(--os-ink); }
+
+/* ------------------------------------------------------------------ sidebar */
+html[data-os-appearance="dark"] .sidebar,
+html[data-os-appearance="dark"] .sub-menu-sidebar,
+html[data-os-appearance="dark"] .left_menu,
+html[data-os-appearance="dark"] #sidebar,
+html[data-os-appearance="dark"] .side-nav,
+html[data-os-appearance="dark"] .menu-item-container {
+    background-color: var(--os-surface) !important;
+    border-color: var(--os-border) !important;
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .sidebar a,
+html[data-os-appearance="dark"] .sub-menu-sidebar a,
+html[data-os-appearance="dark"] .left_menu a,
+html[data-os-appearance="dark"] .menu-item,
+html[data-os-appearance="dark"] .menu-item a,
+html[data-os-appearance="dark"] .menu-item .material-icons,
+html[data-os-appearance="dark"] .all-list {
+    color: var(--os-ink-muted);
+}
+html[data-os-appearance="dark"] .menu-item:hover,
+html[data-os-appearance="dark"] .all-list:hover,
+html[data-os-appearance="dark"] .sidebar li:hover > a {
+    background-color: var(--os-hover);
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .active-lists,
+html[data-os-appearance="dark"] .menu-item.active,
+html[data-os-appearance="dark"] .all-list.active {
+    background-color: var(--os-panel-2) !important;
+    color: var(--os-ink) !important;
+}
+
+/* ------------------------------------------------------ cards / panels etc */
+html[data-os-appearance="dark"] .panel,
+html[data-os-appearance="dark"] .panel-default,
+html[data-os-appearance="dark"] .panel-body,
+html[data-os-appearance="dark"] .panel-heading,
+html[data-os-appearance="dark"] .panel-footer,
+html[data-os-appearance="dark"] .well,
+html[data-os-appearance="dark"] .card,
+html[data-os-appearance="dark"] .jumbotron,
+html[data-os-appearance="dark"] .list-group-item,
+html[data-os-appearance="dark"] .thumbnail {
+    background-color: var(--os-surface);
+    border-color: var(--os-border);
+    color: var(--os-ink);
+    box-shadow: none;
+}
+html[data-os-appearance="dark"] .panel-default > .panel-heading {
+    background-color: var(--os-panel-2);
+    border-color: var(--os-border);
+    color: var(--os-ink);
+}
+
+/* ------------------------------------------------------------------ tables */
+html[data-os-appearance="dark"] .table,
+html[data-os-appearance="dark"] table,
+html[data-os-appearance="dark"] .table > thead > tr > th,
+html[data-os-appearance="dark"] .table > tbody > tr > td,
+html[data-os-appearance="dark"] .table > tbody > tr > th,
+html[data-os-appearance="dark"] .table > tfoot > tr > td {
+    background-color: transparent;
+    border-color: var(--os-border);
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .table > thead > tr > th,
+html[data-os-appearance="dark"] thead th {
+    background-color: var(--os-panel-2);
+    color: var(--os-ink-muted);
+}
+html[data-os-appearance="dark"] .table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, .03);
+}
+html[data-os-appearance="dark"] .table-hover > tbody > tr:hover,
+html[data-os-appearance="dark"] .table > tbody > tr:hover {
+    background-color: var(--os-hover);
+}
+
+/* ------------------------------------------------------------------- forms */
+html[data-os-appearance="dark"] .form-control,
+html[data-os-appearance="dark"] input[type="text"],
+html[data-os-appearance="dark"] input[type="email"],
+html[data-os-appearance="dark"] input[type="password"],
+html[data-os-appearance="dark"] input[type="number"],
+html[data-os-appearance="dark"] input[type="search"],
+html[data-os-appearance="dark"] input[type="url"],
+html[data-os-appearance="dark"] input[type="tel"],
+html[data-os-appearance="dark"] input[type="date"],
+html[data-os-appearance="dark"] input[type="time"],
+html[data-os-appearance="dark"] textarea,
+html[data-os-appearance="dark"] select,
+html[data-os-appearance="dark"] .input-group-addon,
+html[data-os-appearance="dark"] .selectize-input,
+html[data-os-appearance="dark"] .selectize-dropdown,
+html[data-os-appearance="dark"] .select2-container--default .select2-selection--single,
+html[data-os-appearance="dark"] .select2-container--default .select2-selection--multiple,
+html[data-os-appearance="dark"] .select2-dropdown,
+html[data-os-appearance="dark"] .select2-search__field {
+    background-color: var(--os-panel) !important;
+    border-color: var(--os-border-strong) !important;
+    color: var(--os-ink) !important;
+}
+html[data-os-appearance="dark"] .select2-container--default .select2-selection--single .select2-selection__rendered,
+html[data-os-appearance="dark"] .select2-results__option,
+html[data-os-appearance="dark"] .selectize-input > input,
+html[data-os-appearance="dark"] .selectize-dropdown .option {
+    color: var(--os-ink) !important;
+}
+html[data-os-appearance="dark"] .select2-container--default .select2-results__option--highlighted[aria-selected],
+html[data-os-appearance="dark"] .selectize-dropdown .active {
+    background-color: var(--os-panel-2) !important;
+    color: var(--os-ink) !important;
+}
+html[data-os-appearance="dark"] .form-control::placeholder,
+html[data-os-appearance="dark"] input::placeholder,
+html[data-os-appearance="dark"] textarea::placeholder { color: var(--os-ink-faint) !important; }
+html[data-os-appearance="dark"] .form-control:focus,
+html[data-os-appearance="dark"] input:focus,
+html[data-os-appearance="dark"] textarea:focus,
+html[data-os-appearance="dark"] select:focus {
+    border-color: var(--os-link) !important;
+    box-shadow: 0 0 0 2px rgba(108, 182, 255, .25) !important;
+}
+html[data-os-appearance="dark"] .form-control[disabled],
+html[data-os-appearance="dark"] .form-control[readonly],
+html[data-os-appearance="dark"] input[disabled],
+html[data-os-appearance="dark"] textarea[disabled],
+html[data-os-appearance="dark"] select[disabled],
+html[data-os-appearance="dark"] fieldset[disabled] .form-control {
+    background-color: var(--os-panel-2) !important;
+    color: var(--os-ink-faint) !important;
+    opacity: .8;
+}
+
+/* ----------------------------------------------------------------- buttons */
+html[data-os-appearance="dark"] .btn-default,
+html[data-os-appearance="dark"] .btn-secondary {
+    background-color: var(--os-panel-2);
+    border-color: var(--os-border-strong);
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .btn-default:hover,
+html[data-os-appearance="dark"] .btn-default:focus,
+html[data-os-appearance="dark"] .btn-default:active {
+    background-color: #33373e;
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .btn[disabled],
+html[data-os-appearance="dark"] .btn.disabled { opacity: .5; }
+html[data-os-appearance="dark"] .btn-link { color: var(--os-link); }
+
+/* --------------------------------------------- dropdowns, popovers, tooltips */
+html[data-os-appearance="dark"] .dropdown-menu,
+html[data-os-appearance="dark"] .popover,
+html[data-os-appearance="dark"] .top_maindropdown-menu,
+html[data-os-appearance="dark"] .ui-autocomplete,
+html[data-os-appearance="dark"] .ui-menu,
+html[data-os-appearance="dark"] .ui-widget-content {
+    background-color: var(--os-surface) !important;
+    border-color: var(--os-border) !important;
+    color: var(--os-ink) !important;
+    box-shadow: var(--os-shadow);
+}
+html[data-os-appearance="dark"] .dropdown-menu > li > a,
+html[data-os-appearance="dark"] .dropdown-menu li a,
+html[data-os-appearance="dark"] .dropdown-menu .grp_ttle,
+html[data-os-appearance="dark"] .dropdown-menu a,
+html[data-os-appearance="dark"] .popover-content,
+html[data-os-appearance="dark"] .popover-title {
+    color: var(--os-ink) !important;
+}
+html[data-os-appearance="dark"] .popover-title {
+    background-color: var(--os-panel-2);
+    border-color: var(--os-border);
+}
+html[data-os-appearance="dark"] .dropdown-menu > li > a:hover,
+html[data-os-appearance="dark"] .dropdown-menu li:hover > a,
+html[data-os-appearance="dark"] .ui-menu .ui-menu-item:hover,
+html[data-os-appearance="dark"] .ui-state-focus {
+    background-color: var(--os-hover) !important;
+    color: var(--os-ink) !important;
+}
+html[data-os-appearance="dark"] .dropdown-menu .divider { background-color: var(--os-border); }
+
+/* ------------------------------------------------------------------ modals */
+html[data-os-appearance="dark"] .modal-content,
+html[data-os-appearance="dark"] .modal-header,
+html[data-os-appearance="dark"] .modal-body,
+html[data-os-appearance="dark"] .modal-footer {
+    background-color: var(--os-surface);
+    border-color: var(--os-border);
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .modal-content { box-shadow: 0 24px 48px rgba(0, 0, 0, .7); }
+html[data-os-appearance="dark"] .modal-title { color: var(--os-ink); }
+html[data-os-appearance="dark"] .close { color: var(--os-ink); text-shadow: none; opacity: .7; }
+html[data-os-appearance="dark"] .modal-backdrop.in { opacity: .7; }
+
+/* --------------------------------------------------- tabs, pagination, misc */
+html[data-os-appearance="dark"] .nav-tabs { border-color: var(--os-border); }
+html[data-os-appearance="dark"] .nav-tabs > li > a { color: var(--os-ink-muted); }
+html[data-os-appearance="dark"] .nav-tabs > li.active > a,
+html[data-os-appearance="dark"] .nav-tabs > li.active > a:hover,
+html[data-os-appearance="dark"] .nav-tabs > li.active > a:focus {
+    background-color: var(--os-surface);
+    border-color: var(--os-border);
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .pagination > li > a,
+html[data-os-appearance="dark"] .pagination > li > span {
+    background-color: var(--os-surface);
+    border-color: var(--os-border);
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .pagination > .active > a,
+html[data-os-appearance="dark"] .pagination > .active > span { background-color: var(--os-panel-2); }
+html[data-os-appearance="dark"] .breadcrumb { background-color: var(--os-surface); }
+html[data-os-appearance="dark"] .alert-info,
+html[data-os-appearance="dark"] .alert-warning,
+html[data-os-appearance="dark"] .alert-success,
+html[data-os-appearance="dark"] .alert-danger { border-color: var(--os-border); }
+
+/* -------------------------------------------------------- date pickers etc */
+html[data-os-appearance="dark"] .datepicker,
+html[data-os-appearance="dark"] .datepicker table,
+html[data-os-appearance="dark"] .bootstrap-datetimepicker-widget,
+html[data-os-appearance="dark"] .ui-datepicker {
+    background-color: var(--os-surface) !important;
+    color: var(--os-ink) !important;
+    border-color: var(--os-border) !important;
+}
+html[data-os-appearance="dark"] .datepicker table tr td.day:hover,
+html[data-os-appearance="dark"] .datepicker table tr td span:hover,
+html[data-os-appearance="dark"] .datepicker .datepicker-switch:hover,
+html[data-os-appearance="dark"] .datepicker .prev:hover,
+html[data-os-appearance="dark"] .datepicker .next:hover {
+    background-color: var(--os-panel-2) !important;
+}
+html[data-os-appearance="dark"] .datepicker table tr td.old,
+html[data-os-appearance="dark"] .datepicker table tr td.new,
+html[data-os-appearance="dark"] .datepicker table tr td.disabled { color: var(--os-ink-faint) !important; }
+
+/* ------------------------------------------------------------- scrollbars */
+html[data-os-appearance="dark"] ::-webkit-scrollbar-track { background: var(--os-panel); }
+html[data-os-appearance="dark"] ::-webkit-scrollbar-thumb { background: var(--os-border-strong); border-radius: 6px; }
+
+/* ======================================================================
+   App-specific surfaces (found by inspecting the rendered pages)
+   ====================================================================== */
+
+/* Left navigation */
+html[data-os-appearance="dark"] .fixed_left_nav,
+html[data-os-appearance="dark"] .logo_cmpany_name,
+html[data-os-appearance="dark"] .sidebar_parent_li,
+html[data-os-appearance="dark"] .sidebar-menu {
+    background-color: var(--os-surface) !important;
+    border-color: var(--os-border) !important;
+}
+html[data-os-appearance="dark"] .sidebar_parent_li > a,
+html[data-os-appearance="dark"] .sidebar_parent_li > a .left-menu-icon,
+html[data-os-appearance="dark"] .sidebar_parent_li > a .mini-sidebar-label {
+    color: var(--os-ink-muted) !important;
+    background-color: transparent;
+}
+html[data-os-appearance="dark"] .sidebar_parent_li:hover > a,
+html[data-os-appearance="dark"] .sidebar_parent_li:hover > a .left-menu-icon,
+html[data-os-appearance="dark"] .sidebar_parent_li:hover > a .mini-sidebar-label {
+    background-color: var(--os-hover) !important;
+    color: var(--os-ink) !important;
+}
+/* Active item keeps its accent colour but on a dark tint */
+html[data-os-appearance="dark"] .sidebar_parent_li.active > a {
+    background-color: rgba(245, 158, 11, .16) !important;
+}
+html[data-os-appearance="dark"] .sidebar_parent_li.active > a .mini-sidebar-label { color: #fbbf24 !important; }
+html[data-os-appearance="dark"] .sidebar_parent_li.active > a .left-menu-icon { color: #f59e0b !important; }
+
+/* Page content bars, footer, style switcher */
+html[data-os-appearance="dark"] .task-list-bar,
+html[data-os-appearance="dark"] .common-footer,
+html[data-os-appearance="dark"] #style_switcher,
+html[data-os-appearance="dark"] .crdvw_foot_bg,
+html[data-os-appearance="dark"] .rht_content_cmn,
+html[data-os-appearance="dark"] .main-container {
+    background-color: var(--os-surface);
+    border-color: var(--os-border) !important;
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .rht_content_cmn,
+html[data-os-appearance="dark"] .main-container { background-color: transparent; }
+html[data-os-appearance="dark"] .common-footer,
+html[data-os-appearance="dark"] .common-footer a { color: var(--os-ink-muted); }
+
+/* ======================================================================
+   Vuetify 2 (project cards, task views, other Vue-driven pages)
+   ====================================================================== */
+html[data-os-appearance="dark"] .theme--light.v-application,
+html[data-os-appearance="dark"] .theme--light.v-sheet,
+html[data-os-appearance="dark"] .theme--light.v-card,
+html[data-os-appearance="dark"] .theme--light.v-toolbar.v-sheet,
+html[data-os-appearance="dark"] .theme--light.v-list,
+html[data-os-appearance="dark"] .theme--light.v-tabs-items,
+html[data-os-appearance="dark"] .theme--light.v-expansion-panels .v-expansion-panel,
+html[data-os-appearance="dark"] .theme--light.v-data-table,
+html[data-os-appearance="dark"] .theme--light.v-data-table .v-data-footer,
+html[data-os-appearance="dark"] .theme--light.v-stepper,
+html[data-os-appearance="dark"] .theme--light.v-footer,
+html[data-os-appearance="dark"] .theme--light.v-navigation-drawer,
+html[data-os-appearance="dark"] .theme--light.v-picker__body,
+html[data-os-appearance="dark"] .theme--light.v-time-picker-clock__container {
+    background-color: var(--os-surface) !important;
+    color: var(--os-ink) !important;
+    border-color: var(--os-border) !important;
+}
+html[data-os-appearance="dark"] .v-menu__content,
+html[data-os-appearance="dark"] .v-dialog,
+html[data-os-appearance="dark"] .v-dialog > .v-card,
+html[data-os-appearance="dark"] .v-snack__wrapper {
+    background-color: var(--os-surface) !important;
+    color: var(--os-ink) !important;
+}
+html[data-os-appearance="dark"] .theme--light.v-card > .v-card__text,
+html[data-os-appearance="dark"] .theme--light.v-card > .v-card__subtitle,
+html[data-os-appearance="dark"] .theme--light.v-card .v-card__title,
+html[data-os-appearance="dark"] .theme--light.v-list-item,
+html[data-os-appearance="dark"] .theme--light.v-list-item .v-list-item__title,
+html[data-os-appearance="dark"] .theme--light.v-list-item .v-list-item__subtitle,
+html[data-os-appearance="dark"] .theme--light.v-data-table > .v-data-table__wrapper > table > tbody > tr > td,
+html[data-os-appearance="dark"] .theme--light.v-data-table > .v-data-table__wrapper > table > thead > tr > th,
+html[data-os-appearance="dark"] .theme--light.v-tabs > .v-tabs-bar .v-tab,
+html[data-os-appearance="dark"] .theme--light.v-label,
+html[data-os-appearance="dark"] .theme--light.v-icon,
+html[data-os-appearance="dark"] .theme--light.v-btn:not(.v-btn--flat):not(.v-btn--text):not(.v-btn--outlined) {
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .theme--light.v-list-item:hover,
+html[data-os-appearance="dark"] .theme--light.v-list-item--active,
+html[data-os-appearance="dark"] .theme--light.v-data-table > .v-data-table__wrapper > table > tbody > tr:hover:not(.v-data-table__expanded__content):not(.v-data-table__empty-wrapper) {
+    background-color: var(--os-hover) !important;
+}
+html[data-os-appearance="dark"] .theme--light.v-data-table > .v-data-table__wrapper > table > thead > tr > th,
+html[data-os-appearance="dark"] .theme--light.v-data-table > .v-data-table__wrapper > table > tbody > tr > td {
+    border-color: var(--os-border) !important;
+}
+html[data-os-appearance="dark"] .theme--light.v-divider,
+html[data-os-appearance="dark"] .theme--light.v-card .v-divider { border-color: var(--os-border) !important; }
+html[data-os-appearance="dark"] .theme--light.v-input input,
+html[data-os-appearance="dark"] .theme--light.v-input textarea,
+html[data-os-appearance="dark"] .theme--light.v-select .v-select__selection { color: var(--os-ink) !important; background-color: transparent !important; }
+html[data-os-appearance="dark"] .theme--light.v-text-field > .v-input__control > .v-input__slot:before { border-color: var(--os-border-strong); }
+html[data-os-appearance="dark"] .theme--light.v-text-field--outlined fieldset { color: var(--os-border-strong); }
+html[data-os-appearance="dark"] .theme--light.v-chip:not(.v-chip--active) { background-color: var(--os-panel-2); color: var(--os-ink); }
+html[data-os-appearance="dark"] .theme--light.v-progress-linear { color: var(--os-ink); }
+html[data-os-appearance="dark"] .v-application .text--secondary,
+html[data-os-appearance="dark"] .theme--light .v-messages { color: var(--os-ink-muted) !important; }
+
+/* Hardcoded dark text/icons inside Vuetify cards and legacy components */
+html[data-os-appearance="dark"] .v-card .v-card__text span:not([class*="clr"]):not(.cmn_profile_holder):not(.cmn-badge),
+html[data-os-appearance="dark"] .v-card .v-card__text div,
+html[data-os-appearance="dark"] .crdvw_foot_bg span,
+html[data-os-appearance="dark"] .cnt_usr,
+html[data-os-appearance="dark"] .project_tasks,
+html[data-os-appearance="dark"] .theme--light.v-icon,
+html[data-os-appearance="dark"] .v-card .v-card__text .v-icon {
+    color: var(--os-ink) !important;
+}
+html[data-os-appearance="dark"] .v-card .v-card__text a { color: var(--os-link) !important; }
+html[data-os-appearance="dark"] .cmn_profile_holder { color: #1e2024; }
+
+/* Outline / secondary buttons that hardcode a white fill */
+html[data-os-appearance="dark"] .cmn-btn-outline,
+html[data-os-appearance="dark"] .btn-outline,
+html[data-os-appearance="dark"] a.btn_cmn_efect:not(.cmn_bg) {
+    background-color: var(--os-panel-2) !important;
+    border-color: var(--os-border-strong) !important;
+    color: var(--os-ink) !important;
+}
+html[data-os-appearance="dark"] .cmn-btn-outline:hover { background-color: #33373e !important; }
+
+/* ======================================================================
+   Dashboard (Vue app, css/dashboard-app.css hardcodes light colours)
+   ====================================================================== */
+html[data-os-appearance="dark"] .dashboard-host { background: var(--os-panel); }
+html[data-os-appearance="dark"] .vue-dashboard .db-topbar {
+    background: var(--os-surface);
+    box-shadow: 0 1px 0 var(--os-border);
+}
+html[data-os-appearance="dark"] .vue-dashboard .db-topbar h2 { color: var(--os-ink); }
+html[data-os-appearance="dark"] .vue-dashboard .db-card {
+    background: var(--os-surface);
+    border-color: var(--os-border);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .vue-dashboard .customize-btn,
+html[data-os-appearance="dark"] .vue-dashboard .db-select__trigger {
+    background: var(--os-panel-2);
+    border-color: var(--os-border-strong);
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .vue-dashboard .db-card__title,
+html[data-os-appearance="dark"] .vue-dashboard .db-kpi__trend,
+html[data-os-appearance="dark"] .vue-dashboard .db-link,
+html[data-os-appearance="dark"] .vue-dashboard .db-stats__item--total,
+html[data-os-appearance="dark"] .vue-dashboard .db-card strong,
+html[data-os-appearance="dark"] .vue-dashboard .db-card td,
+html[data-os-appearance="dark"] .vue-dashboard .db-status {
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .vue-dashboard .db-card th { color: var(--os-ink-muted); background: var(--os-panel-2); }
+html[data-os-appearance="dark"] .vue-dashboard .db-card span:not([class*="--"]):not(.db-due-tag) { color: var(--os-ink-muted); }
+html[data-os-appearance="dark"] .vue-dashboard .db-due-tag { background: rgba(232, 76, 133, .18); color: #ff8fb8; }
+
+/* ======================================================================
+   Shared legacy cards and counters (users, projects, etc.)
+   ====================================================================== */
+html[data-os-appearance="dark"] .ukpi-card,
+html[data-os-appearance="dark"] .cmn_bdr_shadow,
+html[data-os-appearance="dark"] .usr_mcnt {
+    background-color: var(--os-surface) !important;
+    border-color: var(--os-border) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+    color: var(--os-ink);
+}
+html[data-os-appearance="dark"] .counter,
+html[data-os-appearance="dark"] .all-list,
+html[data-os-appearance="dark"] .all-list a,
+html[data-os-appearance="dark"] .usr_mcnt a:not([class*="btn"]) { color: var(--os-ink-muted) !important; }
+html[data-os-appearance="dark"] .ukpi-card *:not(.material-icons):not([class*="icon"]) { color: var(--os-ink); }
+html[data-os-appearance="dark"] .main-container a:not([class]),
+html[data-os-appearance="dark"] .rht_content_cmn a:not([class]) { color: var(--os-link); }
+
+/* ======================================================================
+   Task views app (Vue 3 + Vuetify 3, frontend/task-views). Its colours are all
+   CSS variables, so re-pointing the tokens themes it without a rebuild.
+   ====================================================================== */
+html[data-os-appearance="dark"] {
+    --tv-paper: #1e2024;
+    --tv-sub: #23262b;
+    --tv-sub-2: #2b2f35;
+    --tv-rule: #34383f;
+    --tv-rule-strong: #474c54;
+    --tv-tree-guide: #5b626b;
+
+    --tv-ink: #e6e8eb;
+    --tv-ink-2: #c3c8ce;
+    --tv-muted: #a6acb5;
+    --tv-faint: #727a84;
+
+    --tv-brand-soft: color-mix(in srgb, var(--tv-brand) 22%, #1e2024);
+    --tv-shadow-pop: 0 4px 16px rgba(0, 0, 0, .55), 0 0 0 1px var(--tv-rule);
+
+    --tv-st-new: #6aa6f0;
+    --tv-st-resolved: #f58a3d;
+    --tv-st-progress: #e0a13a;
+    --tv-st-done: #3ab97e;
+    --tv-st-canceled: #e86153;
+}
+/* Vuetify 3 paints from --v-theme-* on the .v-theme--light element and overlays. */
+html[data-os-appearance="dark"] .v-theme--light {
+    --v-theme-surface: 30, 32, 36;
+    --v-theme-background: 20, 21, 24;
+    --v-theme-on-surface: 230, 232, 235;
+    --v-theme-on-background: 230, 232, 235;
+    --v-theme-surface-variant: 40, 43, 49;
+    --v-theme-on-surface-variant: 166, 172, 181;
+    --v-border-color: 255, 255, 255;
+    --v-border-opacity: .14;
+    color-scheme: dark;
+}
+html[data-os-appearance="dark"] .v-overlay__content > .v-card,
+html[data-os-appearance="dark"] .v-overlay__content > .v-list,
+html[data-os-appearance="dark"] .v-overlay__content > .v-sheet {
+    background-color: var(--os-surface);
+    color: var(--os-ink);
+}
+
+/* Time Log list */
+html[data-os-appearance="dark"] .tlog_list_page,
+html[data-os-appearance="dark"] .tlog_list_page td {
+    background-color: var(--os-surface) !important;
+    color: var(--os-ink) !important;
+    border-color: var(--os-border) !important;
+}
+html[data-os-appearance="dark"] .tlog_list_page tr:hover td { background-color: var(--os-panel-2) !important; }
+html[data-os-appearance="dark"] .tlog_list_page .tlog-head__title,
+html[data-os-appearance="dark"] .tlog_list_page .tlog-sr { color: var(--os-ink) !important; }
+html[data-os-appearance="dark"] .tlog_list_page .material-icons { color: var(--os-ink-muted); }
+
+/* Settings / profile pages: containers and floating-label masks */
+html[data-os-appearance="dark"] .slide_rht_con,
+html[data-os-appearance="dark"] .setting_wrapper {
+    background-color: var(--os-surface) !important;
+    color: var(--os-ink);
+    border-color: var(--os-border) !important;
+}
+html[data-os-appearance="dark"] .field_placeholder,
+html[data-os-appearance="dark"] .field_placeholder span,
+html[data-os-appearance="dark"] .field_wrapper label.control-label,
+html[data-os-appearance="dark"] .setting_wrapper label.control-label {
+    background-color: var(--os-surface) !important;
+    color: var(--os-ink-muted) !important;
+}
+html[data-os-appearance="dark"] .setting_wrapper label:not(.field_placeholder),
+html[data-os-appearance="dark"] .setting_wrapper p,
+html[data-os-appearance="dark"] .setting_wrapper .form-group > div,
+html[data-os-appearance="dark"] .setting_wrapper h3,
+html[data-os-appearance="dark"] .setting_wrapper h4 { color: var(--os-ink) !important; }
+
+/* Floating-label masks (Material form groups) sit on the card/modal surface */
+html[data-os-appearance="dark"] .form-group .control-label,
+html[data-os-appearance="dark"] .form-group label.control-label-manual,
+html[data-os-appearance="dark"] .control-label.labelpos span,
+html[data-os-appearance="dark"] .control-label > span {
+    background-color: var(--os-surface) !important;
+    color: var(--os-ink-muted) !important;
+}
+
+/* Header dropdown carets are a white PNG (img/header/arrow-dropdown-header.png), invisible on the
+   white light-mode header. Darken them there; coloured headers and dark mode keep the white arrow. */
+html:not([data-os-appearance="dark"]) .right_pfl_menu.cmn_white_bg .profile-bar .top_header_icon_sec::after {
+    filter: brightness(0) opacity(.6);
+}
+
+/* Brand logo: the mark is dark ink + orange on transparent and sits in a hardcoded white tile.
+   Make the tile match the header and flip the dark ink to light while keeping the orange. */
+html[data-os-appearance="dark"] .custom-navbar .navbar-brand.nav-logo,
+html[data-os-appearance="dark"] .custom-navbar .logo_cmpany_name,
+html[data-os-appearance="dark"] .custom-navbar .logo_cmpnay_name_toggle,
+html[data-os-appearance="dark"] .custom-navbar .navbar-nav > li.nav-logo {
+    background: var(--os-surface) !important;
+}
+html[data-os-appearance="dark"] .custom-navbar .navbar-brand.nav-logo img,
+html[data-os-appearance="dark"] .custom-navbar .logo_cmpany_name img {
+    filter: invert(1) hue-rotate(180deg);
+}
