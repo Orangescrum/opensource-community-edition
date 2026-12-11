@@ -295,6 +295,16 @@ if ($is_active_proj || (SES_TYPE == 3)) {
                             </form>
                         <?php } ?>
                     </li>
+                    <li class="help_navli appearance_navli" id="os-appearance-toggle" role="button" tabindex="0"
+                        title="<?php echo __('Switch to dark mode'); ?>" rel="tooltip_down"
+                        data-label-dark="<?php echo h(__('Switch to dark mode')); ?>"
+                        data-label-light="<?php echo h(__('Switch to light mode')); ?>"
+                        aria-label="<?php echo h(__('Switch to dark mode')); ?>" aria-pressed="false">
+                        <span class="os-appearance-btn">
+                            <svg class="os-icon os-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                            <svg class="os-icon os-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                        </span>
+                    </li>
                     <?php if (PAGE_NAME != "updates" && PAGE_NAME != "help" && PAGE_NAME != "tour" && PAGE_NAME != "customer_support" && PAGE_NAME != 'onbording') { ?>
                         <li class="help_navli dropdown-hlp" title="<?php echo __('Help'); ?>" rel="tooltip_down">
                             <a class="dropdown-toggle" data-toggle="dropdown" data-target="#" aria-expanded="true">

@@ -13,6 +13,17 @@ if (in_array($locale, ['ar', 'ara', 'he', 'fa', 'ur'])) {
     <?php echo $this->element('metadata'); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <?php // Resolve the saved light/dark appearance before first paint so there is no flash. Mirrors webroot/js/dark_mode.js. ?>
+    <script>
+        (function () {
+            try {
+                var pref = localStorage.getItem('os_appearance');
+                if (pref === 'dark') {
+                    document.documentElement.setAttribute('data-os-appearance', 'dark');
+                }
+            } catch (e) { /* storage unavailable: stay light */ }
+        })();
+    </script>
     <?php echo $this->Html->meta('icon'); ?>
     <?php echo $this->Html->css(['material-icon.css?v=' . ASSET_RELEASE]) ?>
     <link rel="stylesheet" href="<?php echo HTTP_ROOT; ?>css/print.css?v=<?php echo ASSET_RELEASE; ?>" type="text/css" media="print" />
@@ -43,6 +54,7 @@ if (in_array($locale, ['ar', 'ara', 'he', 'fa', 'ur'])) {
         'select2.min.css?v=' . ASSET_RELEASE,
         'bootstrap-datetimepicker.min.css?v=' . ASSET_RELEASE,
         'introjs/introjs.min.css?v=' . ASSET_RELEASE,
+        'dark_theme.css?v=' . ASSET_RELEASE . '.' . (int)@filemtime(WWW_ROOT . 'css' . DS . 'dark_theme.css'),
     ]);
     if (CONTROLLER == 'Ganttchart') {
         echo $this->Html->css(['jquery.ganttView.css?v=' . ASSET_RELEASE, 'reset.css?v=' . ASSET_RELEASE]);
@@ -95,6 +107,7 @@ if (in_array($locale, ['ar', 'ara', 'he', 'fa', 'ur'])) {
     }
     $js_arr = ['jquery.min.js?v=' . ASSET_RELEASE];
     echo $this->Html->script($js_arr);
+    echo $this->Html->script('dark_mode.js?v=' . ASSET_RELEASE . '.' . (int)@filemtime(WWW_ROOT . 'js' . DS . 'dark_mode.js'));
     echo $this->Html->script('moment.js?v=' . ASSET_RELEASE, ['defer']);
     echo $this->Html->script('datepicker/bootstrap-datepicker.min.js?v=' . ASSET_RELEASE, ['defer']);
     // Deferred so it runs after the datepicker plugin above and before any page ready handler.
